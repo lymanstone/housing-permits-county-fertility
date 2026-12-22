@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Housing permits and county fertility</title>
+<meta name="description" content="County births, fertility rates, and building permits by type of housing, 1990–2025: do permits predict fertility?">
+<style>
+:root{color-scheme:light;--color-fg:#121212;--color-fg-muted:#4D5461;--color-bg:#FFFFFF;--color-panel:#FFF8F3;--color-border-line:#EDE3D9;--font-anthropic-sans:'Helvetica Neue',Arial,sans-serif;--cds-surface-popover:#fff;--cds-border:#ddd;--cds-shadow-popover:0 2px 8px rgba(0,0,0,.15)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--color-fg:#F5F0EA;--color-fg-muted:#B7B2C3;--color-bg:#13121A;--color-panel:#1D1B27;--color-border-line:#383446;--cds-surface-popover:#26232F;--cds-border:#4A4558;--cds-shadow-popover:0 2px 8px rgba(0,0,0,.5)}}
+body{margin:0;padding:24px 20px 48px;background:var(--color-bg);color:var(--color-fg)}
+.dash-select{font:inherit;font-size:14px;padding:6px 8px;background:var(--color-bg);color:var(--color-fg);border:1px solid var(--hp-axis);border-radius:0}
+%%CSS%%</style></head>
+<body><main>%%BODY%%</main>
+<script>%%D3%%</script>
+<script>%%IFS%%</script>
+<script>
+/* stand-ins for the claude.ai page runtime: data, redraw on resize, and file saving */
+const DATA=%%DATA%%;
+const dash={fns:{},data:(k)=>({status:'ok',data:DATA[k]}),draw(n,f){if(f)this.fns[n]=f;const g=this.fns[n];if(g)document.querySelectorAll('[data-draw="'+n+'"]').forEach((e)=>g(e))}};
+{let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;Object.keys(dash.fns).forEach((n)=>dash.draw(n))}})}
+window.claude={use:async()=>({save:async({filename,data})=>{const a=document.createElement('a'),u=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:'text/csv;charset=utf-8'}));a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000)}})};
+</script>
+<script>{%%APP%%}</script>
+</body></html>

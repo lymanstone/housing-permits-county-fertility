@@ -1,0 +1,376 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<script src="hp-ifs.js"></script>
+<style>
+.hp{--hp-c0:#1C1678;--hp-c1:#FF831D;--hp-c2:#7773AE;--hp-c3:#BE5500;--hp-mut:#898583;--hp-accent:#1C1678;--hp-on:#FFFFFF;--hp-axis:#A6A6A6;--hp-rule:#E2DED9;--hp-logo:#1C1678;
+  max-width:1080px;margin:0 auto;font-family:'HP Sans',Lato,var(--font-anthropic-sans);color:var(--color-fg);line-height:1.55;font-size:16px}
+html[data-mode="dark"] .hp{--hp-c0:#A29EF7;--hp-c1:#FFB77C;--hp-c2:#7773AE;--hp-c3:#E8622A;--hp-mut:#8F8B87;--hp-accent:#A29EF7;--hp-on:#13121A;--hp-axis:#6A6578;--hp-rule:#383446;--hp-logo:#CFCBF5}
+@media (prefers-color-scheme:dark){html:not([data-mode]) .hp{--hp-c0:#A29EF7;--hp-c1:#FFB77C;--hp-c2:#7773AE;--hp-c3:#E8622A;--hp-mut:#8F8B87;--hp-accent:#A29EF7;--hp-on:#13121A;--hp-axis:#6A6578;--hp-rule:#383446;--hp-logo:#CFCBF5}}
+.hp *{box-sizing:border-box;min-width:0}
+.hp [hidden]{display:none!important}
+.hp-top{display:flex;align-items:flex-start;gap:28px;justify-content:space-between}
+.hp-t{font-family:inherit;font-weight:700;font-size:clamp(27px,3.6vw,38px);line-height:1.15;margin:4px 0 14px;max-width:24ch}
+.hp-lede{font-size:17px;max-width:70ch;margin:0 0 14px}
+.hp section{margin:0 0 52px}
+.hp-h{font-family:inherit;font-size:22px;font-weight:700;line-height:1.25;margin:0 0 8px;padding-top:16px;border-top:2px solid var(--hp-accent)}
+.hp-p{max-width:72ch;margin:0 0 14px}
+.hp-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:0;padding:20px 22px 16px;margin:18px 0}
+.hp-ft{font-family:inherit;font-size:20px;font-weight:700;line-height:1.25;margin:0}
+.hp-fs{font-size:14.5px;line-height:1.4;margin:4px 0 14px;max-width:82ch}
+.hp-bar{position:sticky;top:0;z-index:4;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--color-bg);padding:10px 0;border-bottom:1px solid var(--color-border-line)}
+.hp-bar span.l{font-size:14px;font-weight:700}
+.hp-seg{display:inline-flex;border:1px solid var(--hp-accent)}
+.hp-seg button{font:inherit;font-size:14px;line-height:1.2;padding:8px 14px;border:0;background:transparent;color:var(--hp-accent);cursor:pointer}
+.hp-seg button+button{border-left:1px solid var(--hp-accent)}
+.hp-seg button[aria-pressed="true"]{background:var(--hp-accent);color:var(--hp-on);font-weight:700}
+.hp-seg button:focus-visible,.hp-dlb:focus-visible{outline:2px solid var(--hp-c1);outline-offset:2px}
+.hp-def{font-size:14px;color:var(--color-fg-muted);margin:8px 0 0;max-width:82ch}
+.hp-ctl{display:flex;flex-wrap:wrap;gap:10px 18px;margin:0 0 14px;font-size:14px}
+.hp-ctl label{display:flex;flex-direction:column;gap:3px;color:var(--color-fg-muted)}
+.hp-ctl select{max-width:100%;font-family:inherit}
+.hp-g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.hp-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.hp-pt{font-family:inherit;font-size:14px;font-weight:700;margin:0 0 4px;line-height:1.3;min-height:2.6em}
+.hp-g3 .hp-pt{min-height:0}
+.hp-c{position:relative;min-height:190px}
+.hp-c svg{display:block;width:100%;overflow:visible}
+.hp-c text{font-family:'HP Sans',Lato,'Helvetica Neue',Arial,sans-serif;font-variant-numeric:tabular-nums}
+.hp-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);padding:6px 9px;font-size:13px;line-height:1.4;white-space:nowrap;z-index:3;color:var(--color-fg)}
+.hp-scroll{overflow-x:auto}
+.hp-tb{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.hp-tb th{text-align:left;font-weight:700;padding:6px 12px 6px 0;border-bottom:1px solid var(--hp-axis);vertical-align:bottom;line-height:1.3}
+.hp-tb td{padding:8px 12px 8px 0;border-bottom:1px solid var(--hp-rule);vertical-align:top}
+.hp-tb th:last-child,.hp-tb td:last-child{padding-right:0}
+.hp-tb .r{text-align:right;white-space:nowrap}.hp-tb .nw{white-space:nowrap}.hp-tb th.w{white-space:normal;max-width:9em}
+.hp-tb tr.g td{border-top:1px solid var(--hp-axis)}
+.hp-key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:0 0 6px}
+.hp-key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.hp-foot{display:flex;align-items:flex-end;gap:22px;margin-top:12px}
+.hp-foot>div:first-child{flex:1 1 auto}
+.hp-src,.hp-nt{font-size:12.5px;line-height:1.45;margin:0;max-width:96ch}
+.hp-nt{margin-top:4px;color:var(--color-fg-muted)}
+.hp-logo{display:none;flex:0 0 auto;width:92px;aspect-ratio:480/210;margin-bottom:2px}
+.hp-top .hp-logo{width:128px;margin-top:8px}
+.hp-has-logo .hp-logo{display:block;background-color:var(--hp-logo);-webkit-mask:var(--hp-logo-img) no-repeat center/contain;mask:var(--hp-logo-img) no-repeat center/contain}
+.hp-dl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--hp-rule)}
+.hp-dlb{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:700;line-height:1.2;color:var(--hp-accent);background:transparent;border:1px solid var(--hp-accent);padding:8px 12px;cursor:pointer}
+.hp-dlb:hover:not([disabled]){background:var(--hp-accent);color:var(--hp-on)}
+.hp-dlb[disabled]{opacity:.55;cursor:progress}
+.hp-dlb svg{width:14px;height:14px;flex:0 0 auto}
+.hp-dlm{font-size:12.5px;color:var(--color-fg-muted)}
+.hp-d summary{cursor:pointer;font-weight:700;padding:10px 0}
+.hp a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:820px){.hp-g4{grid-template-columns:repeat(2,minmax(0,1fr))}.hp-g3{grid-template-columns:minmax(0,1fr)}.hp-g3 .hp-c{min-height:170px}}
+@media(max-width:520px){.hp-g4{gap:14px 10px}.hp-card{padding:16px 12px 12px}.hp-seg button{padding:8px 9px;font-size:13px}.hp-top .hp-logo{display:none}.hp-foot{gap:12px}.hp-foot .hp-logo{width:72px}}
+</style>
+<div class="hp">
+<section id="finding">
+<div class="hp-top"><h1 class="hp-t">Fertility rises where houses go up, probably because families move in</h1><div class="hp-logo" role="img" aria-label="Institute for Family Studies"></div></div>
+<p class="hp-lede">I matched births, women ages 15–49, and building permits by county from 1990 to 2025. When single-family permits add 1% to a county’s housing stock, its general fertility rate (GFR, births per 1,000 women ages 15–49) is <b><span data-draw="fact" data-f="a" data-source="facts" data-field="value" data-where="key=sf4">—</span></b>% higher four years later and <b><span data-draw="fact" data-f="a" data-source="facts" data-field="value" data-where="key=sf10">—</span></b>% higher after ten, compared with other counties in the same state. Large apartment buildings show no gain. The single-family effect is about the size I would expect if the new houses simply filled with families from elsewhere, and no reform I tested was followed by a detectable rise in fertility.</p>
+<p class="hp-lede">The number of births rises more: by <b><span data-draw="fact" data-f="a" data-source="facts" data-field="value" data-where="key=birth4">—</span></b>% after four years for each 1% added in houses, and by <b><span data-draw="fact" data-f="a" data-source="facts" data-field="value" data-where="key=birthmf4">—</span></b>% for apartments. That is mostly because there are more women, not because each has more children.</p>
+<div class="hp-bar"><span class="l" id="seg-l">Show figures as</span><div class="hp-seg" role="group" aria-labelledby="seg-l"><button type="button" data-o="lgfr" aria-pressed="true">GFR</button><button type="button" data-o="lcbr" aria-pressed="false">CBR</button><button type="button" data-o="lbirths" aria-pressed="false">Births</button><button type="button" data-o="lsfr" aria-pressed="false">Age-standardized</button></div></div>
+<p class="hp-def"><span data-when="o:lgfr">GFR: births per 1,000 women ages 15–49.</span><span data-when="o:lcbr" hidden>Crude birth rate (CBR): births per 1,000 residents. It rises when young adults move in, even if fertility does not change.</span><span data-when="o:lbirths" hidden>Births: the number of births to county residents. It rises whenever people move in.</span><span data-when="o:lsfr" hidden>Age-standardized fertility: births compared with what national birth rates by age would predict for the county’s women.</span></p>
+<div class="hp-card" id="paths-by-type" data-embeddable data-fig="irf" data-cols="2" data-k="1.5">
+<h3 class="hp-ft"><span data-when="o:lgfr">GFR</span><span data-when="o:lcbr" hidden>Crude birth rate</span><span data-when="o:lbirths" hidden>Births</span><span data-when="o:lsfr" hidden>Age-standardized fertility</span> before and after permits equal to 1% of the housing stock</h3>
+<p class="hp-fs">Percent difference from the permit year (year 0), compared with other counties in the same <span data-when="fe:state">state</span><span data-when="fe:cz" hidden>commuting zone</span> and year. Bands are 95% intervals.</p>
+<div class="hp-ctl"><label for="irf-fe">Compared with<select class="dash-select" id="irf-fe"><option value="state">Counties in the same state and year</option><option value="cz">Counties in the same commuting zone and year</option></select></label></div>
+<div class="hp-g4" data-source="irf">
+<div><h4 class="hp-pt">Single-family</h4><div class="hp-c dash-skeleton" data-draw="irf" data-type="u1" data-c="c0"></div></div>
+<div><h4 class="hp-pt">2–4 units</h4><div class="hp-c dash-skeleton" data-draw="irf" data-type="u24" data-c="c2"></div></div>
+<div><h4 class="hp-pt">5+ units, averaging under 30 per building</h4><div class="hp-c dash-skeleton" data-draw="irf" data-type="uS" data-c="c1"></div></div>
+<div><h4 class="hp-pt">5+ units, averaging 30+ per building</h4><div class="hp-c dash-skeleton" data-draw="irf" data-type="uL" data-c="c3"></div></div>
+</div>
+<div class="hp-foot"><div><p class="hp-src">Source: IFS analysis of Census Population Estimates and Building Permits Survey.</p><p class="hp-nt">Intervals are clustered by state. Each line holds the county’s other permits and four years of past permits constant, but not its later permits, which tend to stay high after a strong year. <span data-when="o:lgfr lcbr lsfr">Rates in counties that built houses were already drifting up before year 0, and rates in counties that built large apartment buildings were already drifting down.</span><span data-when="o:lbirths" hidden>Births in counties that built houses were already rising before year 0.</span></p></div><div class="hp-logo" role="img" aria-label="Institute for Family Studies"></div></div>
+<div class="hp-dl" hidden><button type="button" class="hp-dlb" data-dl="png"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M4.75 6.75 8 10l3.25-3.25M3 13.25h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Download this figure</button><button type="button" class="hp-dlb" data-dl="csv"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M4.75 6.75 8 10l3.25-3.25M3 13.25h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Download this data</button><span class="hp-dlm" role="status" hidden>That download didn’t go through. Try again.</span></div>
+</div>
+</section>
+
+<section id="summary">
+<h2 class="hp-h">Five ways of asking the question</h2>
+<div class="hp-card" id="five-tests" data-fig="summary">
+<h3 class="hp-ft">Five tests of whether permits predict <span data-when="o:lgfr">the GFR</span><span data-when="o:lcbr" hidden>the crude birth rate</span><span data-when="o:lbirths" hidden>births</span><span data-when="o:lsfr" hidden>age-standardized fertility</span></h3>
+<p class="hp-fs">Percent change in <span data-when="o:lgfr">the GFR</span><span data-when="o:lcbr" hidden>the crude birth rate</span><span data-when="o:lbirths" hidden>births</span><span data-when="o:lsfr" hidden>age-standardized fertility</span>.</p>
+<div class="hp-scroll"><table class="hp-tb" data-source="summary" data-row-key="id"><thead><tr><th data-field="test">Test</th><th class="r" data-field="sf">Single-family</th><th class="r" data-field="mf">Apartments (5+)</th><th data-field="says">What it says</th></tr></thead><tbody data-draw="summary"></tbody></table></div>
+<div class="hp-foot"><div><p class="hp-src">Source: IFS analysis of Census Population Estimates and Building Permits Survey, decennial census, and ACS.</p><p class="hp-nt">The apartment column in the shift-share row covers all buildings with 2+ units.</p></div><div class="hp-logo" role="img" aria-label="Institute for Family Studies"></div></div>
+<div class="hp-dl" hidden><button type="button" class="hp-dlb" data-dl="png"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M4.75 6.75 8 10l3.25-3.25M3 13.25h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Download this figure</button><button type="button" class="hp-dlb" data-dl="csv"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M4.75 6.75 8 10l3.25-3.25M3 13.25h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Download this data</button><span class="hp-dlm" role="status" hidden>That download didn’t go through. Try again.</span></div>
+</div>
+</section>
+
+<section id="scaled">
+<h2 class="hp-h">Effect per 1% of the housing stock actually added</h2>
+<p class="hp-p">One good permit year usually leads to more, so the chart above overstates the effect of a single 1%. This table divides by all the units permitted up to each year. The number of women ages 15–49 rises at least one for one with new houses through year 5, so new houses are filled mostly by net arrivals. Births go up by about the sum of the two: more women, and a higher rate per woman.</p>
+<div class="hp-card" id="per-one-percent" data-fig="scaled">
+<h3 class="hp-ft">Change for each 1% added to the housing stock, by years since the permits</h3>
+<p class="hp-fs">Compared with counties in the same <span data-when="sfe:state">state and year</span><span data-when="sfe:cz" hidden>commuting zone and year</span><span data-when="sfe:trend" hidden>state and year, with a separate trend for each county</span>. Standard errors in parentheses. * p&lt;0.10, ** p&lt;0.05, *** p&lt;0.01.</p>
+<div class="hp-ctl"><label for="sc-fe">Compared with<select class="dash-select" id="sc-fe"><option value="state">Same state and year</option><option value="cz">Same commuting zone and year</option><option value="trend">Same state and year, plus county trends</option></select></label></div>
+<div class="hp-scroll"><table class="hp-tb" data-source="scaled" data-row-key="id"><thead><tr><th data-field="outcome">Outcome</th><th data-field="type">Permits for</th><th class="r" data-field="y3">Year 3</th><th class="r" data-field="y4">Year 4</th><th class="r" data-field="y5">Year 5</th><th class="r" data-field="y7">Year 7</th><th class="r" data-field="y10">Year 10</th></tr></thead><tbody data-draw="scaled"></tbody></table></div>
+<div class="hp-foot"><div><p class="hp-src">Source: IFS analysis of Census Population Estimates and Building Permits Survey.</p><p class="hp-nt">Duplex and 3–4 unit permits are a tiny share of most counties’ building, so their estimates are too noisy to lean on. With county trends, apartments turn positive in year 4 for the rates, which tells me their sign depends on how I treat the declining rates that preceded them.</p></div><div class="hp-logo" role="img" aria-label="Institute for Family Studies"></div></div>
+<div class="hp-dl" hidden><button type="button" class="hp-dlb" data-dl="png"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M4.75 6.75 8 10l3.25-3.25M3 13.25h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Download this figure</button><button type="button" class="hp-dlb" data-dl="csv"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M4.75 6.75 8 10l3.25-3.25M3 13.25h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Download this data</button><span class="hp-dlm" role="status" hidden>That download didn’t go through. Try again.</span></div>
+</div>
+</section>
+
+<section id="sorting">
+<h2 class="hp-h">New houses hold the women most likely to be having children, which is enough to explain the effect</h2>
+<p class="hp-p">In the 2015–2019 American Community Survey, women in detached houses built in the past five years had <b><span data-draw="fact" data-f="1" data-source="facts" data-field="value" data-where="key=gfr_sfnew">—</span></b> births per 1,000. Women in new buildings with 50 or more units had <b><span data-draw="fact" data-f="1" data-source="facts" data-field="value" data-where="key=gfr_50new">—</span></b>.</p>
+<div class="hp-card" id="homes" data-embeddable data-fig="homes" data-k="1.6">
+<h3 class="hp-ft">Births per 1,000 women ages 15–49, by the type and age of the home they live in</h3>
+<p class="hp-fs">Births in the past year, United States, 2015–2019.</p>
+<div class="hp-key"><span data-c="c0"><i data-draw="dot" data-c="c0"></i>Built in the past 5 years</span><span data-c="mut"><i data-draw="dot" data-c="mut"></i>More than 10 years old</span></div>
+<div class="hp-c dash-skeleton" style="min-height:300px" data-draw="homes" data-source="homes"></div>
+<div class="hp-foot"><div><p class="hp-src">Source: IFS analysis of American Community Survey microdata, 2015–2019.</p><p class="hp-nt"><span class="hp-pg">The survey counts births per woman, so this figure is the same whichever measure you pick above.</span></p></div><div class="hp-logo" role="img" aria-label="Institute for Family Studies"></div></div>
+<div class="hp-dl" hidden><button type="button" class="hp-dlb" data-dl="png"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M4.75 6.75 8 10l3.25-3.25M3 13.25h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Download this figure</button><button type="button" class="hp-dlb" data-dl="csv"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M4.75 6.75 8 10l3.25-3.25M3 13.25h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Download this data</button><span class="hp-dlm" role="status" hidden>That download didn’t go through. Try again.</span></div>
+</div>
+<p class="hp-p">If a county adds 1% to its stock in new houses, and women like these arrive from elsewhere, its GFR should rise by <b><span data-draw="fact" data-f="a" data-source="facts" data-field="value" data-where="key=bench_sf">—</span></b>% with no change in anyone’s behavior. I estimate <b><span data-draw="fact" data-f="a" data-source="facts" data-field="value" data-where="key=sf4">—</span></b>%. After age-standardizing, the two figures are <b><span data-draw="fact" data-f="a" data-source="facts" data-field="value" data-where="key=bench_sfr">—</span></b>% and <b><span data-draw="fact" data-f="a" data-source="facts" data-field="value" data-where="key=sfr4">—</span></b>%. The advantage also fades as houses age: for houses 6–10 years old, the expected effect is <b><span data-draw="fact" data-f="a" data-source="facts" data-field="value" data-where="key=bench_sf610">—</span></b>%.</p>
+<p class="hp-p">This match does not rule out extra births. If the new residents came from nearby, there would be no gain unless they had children they would otherwise have delayed or skipped. The effect on the GFR is just as large for whole commuting zones (<span data-draw="fact" data-source="facts" data-field="value" data-where="key=cz4">—</span>% in year 4), so it is not a shuffle between neighboring counties. Migration between metros or an actual rise in births would both fit.</p>
+</section>
+
+<section id="shocks">
+<h2 class="hp-h">Sudden surges in house building show the same thing</h2>
+<p class="hp-p">I flagged counties whose permits jumped or collapsed relative to the rest of their state, then compared them with counties in the same state that had no such break. Counties hit by Katrina and the Camp Fire are excluded.</p>
+<div class="hp-card" id="shock-chart" data-embeddable data-fig="shocks" data-cols="3" data-k="1.35">
+<h3 class="hp-ft">Before and after a <span data-when="shock:SF">surge in single-family permits</span><span data-when="shock:MF5" hidden>surge in apartment (5+) permits</span><span data-when="shock:MM" hidden>surge in 2–4 unit permits</span><span data-when="shock:TOT" hidden>collapse in all permits</span></h3>
+<p class="hp-fs">Difference from the year before the shock, compared with counties in the same state without one. <span data-draw="evn" data-source="shocks">—</span> shocks<span data-when="sub:supply-like" hidden> where relative house prices fell or held</span><span data-when="sub:demand-like" hidden> where relative house prices rose</span><span data-when="sub:events 1992-2006" hidden> from 1992–2006</span><span data-when="sub:events 2007-2020" hidden> from 2007–2020</span>. Bands are 95% intervals.</p>
+<div class="hp-ctl">
+<label for="ev-s">Shock<select class="dash-select" id="ev-s"><option value="SF">Single-family surge</option><option value="MF5">Apartment (5+) surge</option><option value="MM">2–4 unit surge</option><option value="TOT">Collapse in all permits</option></select></label>
+<label for="ev-g">Which shocks<select class="dash-select" id="ev-g"><option value="all">All</option><option value="supply-like">Relative house prices fell or held</option><option value="demand-like">Relative house prices rose</option><option value="events 1992-2006">1992–2006</option><option value="events 2007-2020">2007–2020</option></select></label>
+</div>
+<div class="hp-g3" data-source="shocks">
+<div><h4 class="hp-pt">Permits, % of stock a year</h4><div class="hp-c dash-skeleton" data-draw="shock" data-y="r"></div></div>
+<div><h4 class="hp-pt">Housing stock, %</h4><div class="hp-c dash-skeleton" data-draw="shock" data-y="lhu"></div></div>
+<div><h4 class="hp-pt"><span data-when="o:lgfr">GFR</span><span data-when="o:lcbr" hidden>Crude birth rate</span><span data-when="o:lbirths" hidden>Births</span><span data-when="o:lsfr" hidden>Age-standardized fertility</span>, %</h4><div class="hp-c dash-skeleton" data-draw="shock" data-y="o"></div></div>
+</div>
+<div class="hp-foot"><div><p class="hp-src">Source: IFS analysis of Census Population Estimates and Building Permits Survey.</p><p class="hp-nt">Vertical scales differ between panels. Counties hit by Katrina and the Camp Fire are excluded.</p></div><div class="hp-logo" role="img" aria-label="Institute for Family Studies"></div></div>
+<div class="hp-dl" hidden><button type="button" class="hp-dlb" data-dl="png"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M4.75 6.75 8 10l3.25-3.25M3 13.25h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Download this figure</button><button type="button" class="hp-dlb" data-dl="csv"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M4.75 6.75 8 10l3.25-3.25M3 13.25h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Download this data</button><span class="hp-dlm" role="status" hidden>That download didn’t go through. Try again.</span></div>
+</div>
+<p class="hp-p">House surges where relative prices fell, which look more like added supply than added demand, were followed by a <span data-draw="fact" data-f="a" data-source="facts" data-field="value" data-where="key=ev_SF_sup">—</span>% higher GFR in years 2–5, about the same as the rest. Apartment surges went with a <span data-draw="fact" data-f="a" data-source="facts" data-field="value" data-where="key=ev_MF_early">—</span>% rise in the GFR before 2007 and a <span data-draw="fact" data-f="a" data-source="facts" data-field="value" data-where="key=ev_MF_late">—</span>% fall since. Collapses mostly date from the 2000s housing crash, so they mix the building slump with the recession.</p>
+</section>
+
+<section id="reforms">
+<h2 class="hp-h">Reforms that raised permits did not visibly raise fertility</h2>
+<p class="hp-p">Each place is compared with a weighted mix of counties, or of states for statewide laws, that followed its earlier path (a synthetic control). Permits rose clearly in <span data-draw="fact" data-f="n" data-source="facts" data-field="value" data-where="key=n_perm">—</span> of <span data-draw="fact" data-f="n" data-source="facts" data-field="value" data-where="key=n_ref">—</span> cases, nearly all of them apartments. None had a gain larger than chance would produce in the GFR, the crude birth rate, births, or age-standardized fertility. This is weak evidence of no effect, though: in a typical case the GFR would have to move about <span data-draw="fact" data-f="1" data-source="facts" data-field="value" data-where="key=band_med">—</span>% to stand out, and the building involved would not be expected to do that. Denver’s GFR fell <span data-draw="fact" data-f="a1" data-source="facts" data-field="value" data-where="key=denver">—</span>% more than its comparison, but Denver was changing in many other ways.</p>
+<div class="hp-card" id="reform-list" data-fig="reforms">
+<h3 class="hp-ft">Permits and <span data-when="o:lgfr">the GFR</span><span data-when="o:lcbr" hidden>the crude birth rate</span><span data-when="o:lbirths" hidden>births</span><span data-when="o:lsfr" hidden>age-standardized fertility</span> after <span data-draw="fact" data-f="n" data-source="facts" data-field="value" data-where="key=n_ref">—</span> reforms and tax deadlines</h3>
+<p class="hp-fs">Gap from a synthetic control. The last column is how far <span data-when="o:lgfr">the GFR</span><span data-when="o:lcbr" hidden>the crude birth rate</span><span data-when="o:lbirths" hidden>births</span><span data-when="o:lsfr" hidden>age-standardized fertility</span> would have to move to stand out from chance.</p>
+<div class="hp-scroll"><table class="hp-tb" data-source="reforms" data-row-key="id"><thead><tr><th data-field="case">Reform or deadline</th><th class="r" data-field="year">First year</th><th data-field="margin">Permits counted</th><th class="r w" data-field="permits">Permits, % of stock a year</th><th class="r" data-field="permits_p">p</th><th class="r" data-field="est"><span data-when="o:lgfr">GFR</span><span data-when="o:lcbr" hidden>CBR</span><span data-when="o:lbirths" hidden>Births</span><span data-when="o:lsfr" hidden>Age-std. fertility</span>, %</th><th class="r" data-field="est_p">p</th><th class="r w" data-field="band">Change needed, ±%</th></tr></thead><tbody data-draw="reforms"></tbody></table></div>
+<div class="hp-foot"><div><p class="hp-src">Source: IFS analysis of Census Population Estimates and Building Permits Survey.</p><p class="hp-nt">Permit changes average the first six years and <span data-when="o:lgfr">GFR</span><span data-when="o:lcbr" hidden>birth rate</span><span data-when="o:lbirths" hidden>birth</span><span data-when="o:lsfr" hidden>fertility</span> changes average years 2–8, with shorter windows for the two tax-deadline rushes. p-values come from running the same test on comparison counties that had no reform. The last column is the change that 90% of those placebo tests stay under. Bold means p&lt;0.10.</p></div><div class="hp-logo" role="img" aria-label="Institute for Family Studies"></div></div>
+<div class="hp-dl" hidden><button type="button" class="hp-dlb" data-dl="png"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M4.75 6.75 8 10l3.25-3.25M3 13.25h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Download this figure</button><button type="button" class="hp-dlb" data-dl="csv"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M4.75 6.75 8 10l3.25-3.25M3 13.25h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Download this data</button><span class="hp-dlm" role="status" hidden>That download didn’t go through. Try again.</span></div>
+</div>
+<p class="hp-p">I also looked at later years for the <span data-draw="fact" data-f="n" data-source="facts" data-field="value" data-where="key=n_late">—</span> cases from 2014 or earlier. None shows a later GFR gain, with Nashville closest at <span data-draw="fact" data-source="facts" data-field="value" data-where="key=nash_late">—</span>% for 2019–2025 (p = <span data-draw="fact" data-f="a" data-source="facts" data-field="value" data-where="key=nash_late_p">—</span>). Of all <span data-draw="fact" data-f="n" data-source="facts" data-field="value" data-where="key=n_late_all">—</span> later tests across the four measures, one passes the 10% level: Nashville’s crude birth rate, up <span data-draw="fact" data-f="a1" data-source="facts" data-field="value" data-where="key=nash_cbr">—</span>% (p = <span data-draw="fact" data-f="a" data-source="facts" data-field="value" data-where="key=nash_cbr_p">—</span>). With that many tests I would expect one or two such gains by chance, and a higher crude rate without a higher GFR points to young adults moving in. Across the <span data-draw="fact" data-f="n" data-source="facts" data-field="value" data-where="key=pool_n">—</span> counties with a tracked zoning reform from 2007 to 2021, total permits did not change (<span data-draw="fact" data-source="facts" data-field="value" data-where="key=pool_tot">—</span> points) and the GFR was already falling faster than its peers before the reform.</p>
+<div class="hp-card" id="case" data-embeddable data-fig="paths" data-cols="3" data-k="1.35">
+<h3 class="hp-ft"><span data-draw="casename" data-source="reforms">—</span></h3>
+<p class="hp-fs">Gap between the place and its synthetic control. The dashed line marks the first year of the reform or deadline.</p>
+<div class="hp-ctl"><label for="case-s">Reform or deadline<select class="dash-select" id="case-s" data-draw="caselist" data-source="reforms"></select></label></div>
+<div class="hp-g3" data-source="paths">
+<div><h4 class="hp-pt">All permits, % of stock</h4><div class="hp-c dash-skeleton" data-draw="gap" data-y="s_utot"></div></div>
+<div><h4 class="hp-pt">Apartment permits, % of stock</h4><div class="hp-c dash-skeleton" data-draw="gap" data-y="s_u5"></div></div>
+<div><h4 class="hp-pt"><span data-when="o:lgfr">GFR</span><span data-when="o:lcbr" hidden>Crude birth rate</span><span data-when="o:lbirths" hidden>Births</span><span data-when="o:lsfr" hidden>Age-standardized fertility</span>, %</h4><div class="hp-c dash-skeleton" data-draw="gap" data-y="o"></div></div>
+</div>
+<div class="hp-foot"><div><p class="hp-src">Source: IFS analysis of Census Population Estimates and Building Permits Survey.</p><p class="hp-nt">Vertical scales differ between panels.</p></div><div class="hp-logo" role="img" aria-label="Institute for Family Studies"></div></div>
+<div class="hp-dl" hidden><button type="button" class="hp-dlb" data-dl="png"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M4.75 6.75 8 10l3.25-3.25M3 13.25h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Download this figure</button><button type="button" class="hp-dlb" data-dl="csv"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M4.75 6.75 8 10l3.25-3.25M3 13.25h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Download this data</button><span class="hp-dlm" role="status" hidden>That download didn’t go through. Try again.</span></div>
+</div>
+</section>
+
+<section id="robustness">
+<h2 class="hp-h">The house result survives every check except the one that matters most for cause</h2>
+<p class="hp-p">Estimates are for year 4, per 1% of stock added. For the GFR, single-family stays positive across samples, controls, and comparison groups. It vanishes when I use only the part of local permitting predicted by national trends in each type of building. That test is imperfect, since national booms arrive with other shocks, but it means I cannot call the effect on fertility rates causal. Births do rise in that test, by <span data-draw="fact" data-f="a" data-source="facts" data-field="value" data-where="key=bartik_births">—</span>%, because building booms bring people.</p>
+<div class="hp-card" id="forest" data-embeddable data-fig="robust" data-k="1.25">
+<h3 class="hp-ft">Effect on <span data-when="o:lgfr">the GFR</span><span data-when="o:lcbr" hidden>the crude birth rate</span><span data-when="o:lbirths" hidden>births</span><span data-when="o:lsfr" hidden>age-standardized fertility</span> in year 4, under different assumptions</h3>
+<p class="hp-fs">Percent change per 1% of the housing stock added. Lines are 95% intervals.</p>
+<div class="hp-c dash-skeleton" style="min-height:760px" data-draw="forest" data-source="robust"></div>
+<div class="hp-foot"><div><p class="hp-src">Source: IFS analysis of Census Population Estimates and Building Permits Survey.</p><p class="hp-nt">Arrows at the edge mark estimates outside the scale. The apartment column in the shift-share rows covers all buildings with 2+ units. The deaths placebo uses age-standardized deaths as the outcome and should be zero. It is slightly negative, the opposite of what a miscounted population would produce alongside a higher GFR.</p></div><div class="hp-logo" role="img" aria-label="Institute for Family Studies"></div></div>
+<div class="hp-dl" hidden><button type="button" class="hp-dlb" data-dl="png"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M4.75 6.75 8 10l3.25-3.25M3 13.25h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Download this figure</button><button type="button" class="hp-dlb" data-dl="csv"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M4.75 6.75 8 10l3.25-3.25M3 13.25h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Download this data</button><span class="hp-dlm" role="status" hidden>That download didn’t go through. Try again.</span></div>
+</div>
+</section>
+
+<section id="stock">
+<h2 class="hp-h">Over whole decades, rates depend more on the mix of housing than on the amount</h2>
+<p class="hp-p">Here I use the census and ACS counts of homes by structure type, which split large buildings more finely than permits do. Growth in detached houses leaves the GFR about where it was after ten years. Growth in buildings with 20 or more units goes with a falling GFR, which could be either the housing or the kind of place that gets it. The number of births grows with most types of home, since homes hold people.</p>
+<div class="hp-card" id="stock-chart" data-embeddable data-fig="stock" data-k="1.6">
+<h3 class="hp-ft">Change in <span data-when="o:lgfr">the GFR</span><span data-when="o:lcbr" hidden>the crude birth rate</span><span data-when="o:lbirths" hidden>births</span><span data-when="o:lsfr" hidden>age-standardized fertility</span> over a decade, by the type of housing added</h3>
+<p class="hp-fs">Percent change for each 1% of the starting housing stock added as that type, compared with the same state and decade. Lines are 95% intervals.</p>
+<div class="hp-c dash-skeleton" style="min-height:240px" data-draw="stock" data-source="stock"></div>
+<div class="hp-foot"><div><p class="hp-src">Source: IFS analysis of Census Population Estimates, 1990 and 2000 censuses, and American Community Survey.</p><p class="hp-nt">Decades are 1990–2000, 2000–2010, and 2010–2020.</p></div><div class="hp-logo" role="img" aria-label="Institute for Family Studies"></div></div>
+<div class="hp-dl" hidden><button type="button" class="hp-dlb" data-dl="png"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M4.75 6.75 8 10l3.25-3.25M3 13.25h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Download this figure</button><button type="button" class="hp-dlb" data-dl="csv"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M4.75 6.75 8 10l3.25-3.25M3 13.25h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Download this data</button><span class="hp-dlm" role="status" hidden>That download didn’t go through. Try again.</span></div>
+</div>
+</section>
+
+<section id="limits">
+<h2 class="hp-h">What this does and does not settle</h2>
+<ul class="hp-p" style="padding-left:1.2em">
+<li>Permitting houses reliably predicts more births and a higher local GFR for several years. That is useful for forecasting school enrollment.</li>
+<li>It does not show that building houses raises national fertility. Moves between places would produce the same local pattern and add up to zero.</li>
+<li>Apartments are not one thing. Buildings averaging 12–29 units look mildly positive for the GFR by year 7 (<span data-draw="fact" data-source="facts" data-field="value" data-where="key=mid7">—</span>%) and those averaging 30 or more look negative (<span data-draw="fact" data-source="facts" data-field="value" data-where="key=big7">—</span>%), though the negative result disappears with county trends.</li>
+<li>Reforms aimed at duplexes, triplexes, and accessory units are too recent and too small to judge.</li>
+</ul>
+<details class="hp-d"><summary>Data, definitions, and methods</summary>
+<div class="hp-p">
+<p><b>Births and women.</b> <a href="https://www.census.gov/programs-surveys/popest.html">Census Population Estimates</a> county components of change. Births run July to June, so 1991 means July 1990 to June 1991, the first full year available. The 2000 and 2010 transition years are filled from Census’s own evaluation files. The latest two or three years are provisional and get revised.</p>
+<p><b>Outcomes.</b> All four are in logs, so estimates read as percent changes. The GFR divides births by women ages 15–49, and the crude birth rate divides by all residents. Age-standardized fertility divides by the births the county’s women would have at national rates for their ages.</p>
+<p><b>Permits.</b> <a href="https://www.census.gov/construction/bps/">Census Building Permits Survey</a> county files, 1990–2025, checked against <a href="https://socds.huduser.gov/permits/">HUD’s</a> county series for 1980–2022, which matches in at least 98% of county-years. Types are 1, 2, 3–4, and 5+ units. Permits do not record larger size classes, so I split 5+ by the average units per building in that county and year.</p>
+<p><b>Housing stock.</b> Annual Census housing unit estimates by county, linked to the 1980–2020 censuses, with units by structure from the 1990 and 2000 censuses and the ACS. The <a href="https://www.census.gov/programs-surveys/ahs.html">American Housing Survey</a> public file has no county codes, so I could only use it as a national check. In 2023 it counts <span data-draw="fact" data-f="1" data-source="facts" data-field="value" data-where="key=ahs_total">—</span> million homes, <span data-draw="fact" data-f="1" data-source="facts" data-field="value" data-where="key=ahs_sfd">—</span> million of them detached houses.</p>
+<p><b>Sample.</b> 1,594 counties with at least 5,000 women ages 15–49 in 1991 and permits in at least 90% of years. They have 94% of U.S. births. Boundaries are harmonized, including Connecticut’s planning regions. Counties are weighted by women ages 15–49.</p>
+<p><b>Panel model.</b> The outcome is the change in the logged outcome from the permit year to each later year. Differencing removes fixed county differences, and state-by-year effects remove anything common to a state in a year. All permit types enter together, with four years of lags. The per-1% table instruments cumulative permits with the first year’s permits.</p>
+<p><b>Reforms.</b> Dates come from the UC Berkeley Othering &amp; Belonging Institute, NAHB, and Parking Reform Network trackers, plus tax-exemption deadlines I added by hand. The reform list favors places with strong demand.</p>
+<p><b>Related work.</b> <a href="https://www.nber.org/papers/w17485">Dettling and Kearney</a> find that rising house prices raise births among owners and lower them among non-owners, a price channel this design does not isolate.</p>
+<p><b>Code and data.</b> <a href="https://github.com/lymanstone/housing-permits-county-fertility">github.com/lymanstone/housing-permits-county-fertility</a> has the county-year panel, every result table, and the scripts.</p>
+</div></details>
+</section>
+</div>
+<script>
+const OY=['lgfr','lcbr','lbirths','lsfr'];
+const NAME={lgfr:'GFR',lcbr:'Crude birth rate',lbirths:'Births',lsfr:'Age-standardized fertility',lwom:'Women ages 15–49',bpu:'Extra births a year per added unit',r:'Permits',lhu:'Stock',s_utot:'All permits',s_u5:'Apartment permits'};
+const FAM="'HP Sans', Lato, 'Helvetica Neue', Arial, sans-serif";
+const IFS={panel:'#FFF8F3',ink:'#121212',ink2:'#4D5461',src:'#2A2A2A',axis:'#A6A6A6',rule:'#E2DED9',mut:'#898583',c0:'#1C1678',c1:'#FF831D',c2:'#7773AE',c3:'#BE5500',logo:'#1C1678'};
+const CSSV={panel:'var(--color-panel)',ink:'var(--color-fg)',ink2:'var(--color-fg-muted)',axis:'var(--hp-axis)',rule:'var(--hp-rule)',mut:'var(--hp-mut)',c0:'var(--hp-c0)',c1:'var(--hp-c1)',c2:'var(--hp-c2)',c3:'var(--hp-c3)'};
+let pickO='lgfr',pickCase=null;
+const val=(id)=>document.querySelector('#'+id)?.value;
+const S={get o(){return pickO},get fe(){return val('irf-fe')||'state'},get sfe(){return val('sc-fe')||'state'},get shock(){return val('ev-s')||'SF'},get sub(){return val('ev-g')||'all'},get case(){return pickCase??'Nashville downtown code (Davidson Co.)'}};
+const sg=(v,d=2)=>{const t=Math.abs(v).toFixed(d);return (+t===0?'':v>0?'+':'−')+t};
+const plain=(v,d=2)=>(v<0?'−':'')+Math.abs(v).toFixed(d);
+const rowsOf=(id)=>{const g=dash.data(id);return g.status==='ok'?g.data:null};
+
+/* text measured on a canvas, so the page and the downloaded figure lay out the same way */
+const pen=document.createElement('canvas').getContext('2d');
+const wid=(t,s=12.5,w=400)=>{pen.font=`${w} ${s}px ${FAM}`;return pen.measureText(t).width};
+function wrap(t,max,s,w){const out=[];let line='';for(const q of String(t).split(/\s+/).filter(Boolean)){const n=line?line+' '+q:q;if(!line||wid(n,s,w)<=max)line=n;else{out.push(line);line=q}}if(line)out.push(line);return out}
+
+/* a scene is a list of marks; one painter draws it as SVG on the page, another on a canvas for the PNG */
+function scene(W,H){const it=[];return {W,H,it,hits:[],hover:null,
+  line(x1,y1,x2,y2,c,w=1,o={}){it.push({k:'path',d:`M${x1},${y1}L${x2},${y2}`,stroke:c,w,...o})},
+  path(d,o){it.push({k:'path',d,...o})},
+  dot(x,y,r,c,ring){it.push({k:'path',d:`M${x-r},${y}a${r},${r} 0 1,0 ${2*r},0a${r},${r} 0 1,0 ${-2*r},0Z`,fill:c,stroke:ring?'panel':null,w:1.5})},
+  text(x,y,t,o={}){it.push({k:'text',x,y,t:String(t),a:'start',s:12.5,b:400,c:'ink',...o})},
+  hit(x,y,w,h,tx,ty,lines){this.hits.push({x,y,w,h,tx,ty,lines})}}}
+function toSVG(el,sc,aria){el.replaceChildren();const s=d3.select(el).append('svg').attr('height',sc.H).attr('role','img').attr('aria-label',aria);
+  for(const m of sc.it){if(m.k==='text'){const t=s.append('text').attr('x',m.x).attr('y',m.y).attr('text-anchor',m.a).style('font-size',m.s+'px').style('font-weight',m.b).style('fill',CSSV[m.c]).text(m.t);if(m.halo)t.style('paint-order','stroke').style('stroke',CSSV.panel).style('stroke-width',4).style('stroke-linejoin','round')}
+    else s.append('path').attr('d',m.d).style('fill',m.fill?CSSV[m.fill]:'none').style('stroke',m.stroke?CSSV[m.stroke]:'none').style('stroke-width',m.w||1).style('stroke-linejoin','round').style('stroke-linecap',m.cap||'butt').style('stroke-dasharray',m.dash?m.dash.join(' '):null).style('opacity',m.op??null)}
+  const t=document.createElement('div');t.className='hp-tip';t.hidden=true;el.append(t);
+  const show=(lines,x,y)=>{t.replaceChildren(...lines.map((q,i)=>{const d=document.createElement('div');d.textContent=q;if(!i)d.style.fontWeight=700;return d}));t.hidden=false;const w=t.offsetWidth;t.style.left=Math.max(0,Math.min(el.clientWidth-w,x-w/2))+'px';t.style.top=(y-t.offsetHeight-12)+'px'};
+  if(sc.hover){const h=sc.hover,c=s.append('circle').attr('r',5).style('fill',CSSV[h.color]).style('stroke',CSSV.panel).style('stroke-width',2).attr('display','none');
+    s.append('rect').attr('width',sc.W).attr('height',sc.H-30).style('fill','transparent').on('pointermove pointerdown',(e)=>{const m=d3.pointer(e,s.node())[0],r=d3.least(h.rows,(q)=>Math.abs(h.x(q.x)-m));c.attr('display',null).attr('cx',h.x(r.x)).attr('cy',h.y(r.b));show(h.lines(r),h.x(r.x),h.y(r.b))}).on('pointerleave',()=>{c.attr('display','none');t.hidden=true})}
+  for(const h of sc.hits)s.append('rect').attr('x',h.x).attr('y',h.y).attr('width',h.w).attr('height',h.h).style('fill','transparent').on('pointermove pointerdown',()=>show(h.lines,h.tx,h.ty)).on('pointerleave',()=>{t.hidden=true})}
+function toCanvas(g,sc,x,y,k){g.save();g.translate(x,y);g.scale(k,k);for(const m of sc.it){g.globalAlpha=m.op??1;
+    if(m.k==='text'){g.font=`${m.b} ${m.s}px ${FAM}`;g.textAlign=m.a==='middle'?'center':m.a;g.textBaseline='alphabetic';if(m.halo){g.strokeStyle=IFS.panel;g.lineWidth=4;g.lineJoin='round';g.strokeText(m.t,m.x,m.y)}g.fillStyle=IFS[m.c];g.fillText(m.t,m.x,m.y)}
+    else{const p=new Path2D(m.d);if(m.fill){g.fillStyle=IFS[m.fill];g.fill(p)}if(m.stroke){g.strokeStyle=IFS[m.stroke];g.lineWidth=m.w||1;g.lineJoin='round';g.lineCap=m.cap||'butt';g.setLineDash(m.dash||[]);g.stroke(p);g.setLineDash([])}}}
+  g.restore()}
+
+/* line with a 95% band: rows {x,b,lo,hi} */
+function lineScene(W,H,rows,{dom,fix,color,x0=0,name,unit='%',xt=(d)=>d<0?'−'+-d:String(d),xl='Years from permits',tl}){
+  const s=scene(W,H),y=d3.scaleLinear().domain(dom).range([H-38,8]);if(!fix)y.nice(5);
+  const tk=y.ticks(5),dg=d3.max(tk,(q)=>(String(+q.toFixed(3)).split('.')[1]||'').length),L=Math.ceil(d3.max(tk,(v)=>wid(plain(v,dg))))+8,end=rows[rows.length-1],el=sg(end.b,unit==='%'?1:2);
+  const x=d3.scaleLinear().domain(d3.extent(rows,(r)=>r.x)).range([L+4,W-wid(el,12.5,700)-9]);
+  tk.forEach((v)=>s.text(L-7,y(v)+4,plain(v,dg),{a:'end'}));
+  s.line(L,y(0),W,y(0),'axis',1);s.line(x(x0),8,x(x0),H-38,'axis',1,{dash:[4,3]});
+  x.ticks(Math.max(2,Math.floor((W-L)/(tl||42)))).filter((d)=>d%1===0).forEach((d)=>s.text(x(d),H-21,xt(d),{a:'middle'}));
+  s.text((L+W)/2,H-4,xl,{a:'middle',c:'ink2'});
+  const cl=(v)=>Math.max(y.domain()[0],Math.min(y.domain()[1],v));
+  if(rows[0].lo!==undefined)s.path(d3.area().x((r)=>x(r.x)).y0((r)=>y(cl(r.lo))).y1((r)=>y(cl(r.hi)))(rows),{fill:color,op:.18});
+  s.path(d3.line().x((r)=>x(r.x)).y((r)=>y(cl(r.b)))(rows),{stroke:color,w:3,cap:'round'});
+  s.text(x(end.x)+6,y(cl(end.b))+4,el,{b:700,halo:1});
+  s.hover={rows,x,y,color,lines:(r)=>[(tl?'':'Year ')+xt(r.x),name+' '+sg(r.b)+unit].concat(r.lo!==undefined?['95%: '+sg(r.lo)+' to '+sg(r.hi)]:[])};
+  s.aria=name+' by year, '+rows.map((r)=>xt(r.x)+': '+sg(r.b)).join(', ');return s}
+
+/* rows of estimates with intervals, one column of plot per series, values written at the right */
+function forestScene(W,rows,cols,{dom,label,group,aria}){const nar=W<620,s=scene(W,0),LW=nar?0:Math.min(330,Math.ceil(d3.max(rows,(r)=>wid(r[label])))+(group?26:16)),gap=nar?18:26,VW=42,cw=(W-LW-gap*(cols.length-1))/cols.length,rh=nar?40:23,top=cols.length>1?26:8,ax=[];let y=top,last=null;
+  const xs=cols.map((c,i)=>d3.scaleLinear().domain(dom).range([LW+i*(cw+gap)+(nar?15:6),LW+i*(cw+gap)+cw-VW]).clamp(true));s.line(0,0,0,0,'axis');
+  xs.forEach((x)=>{ax.push(s.it.length);s.line(0,0,0,0,'axis')});
+  if(cols.length>1)cols.forEach((c,i)=>s.text(xs[i].range()[0],12,c.name,{b:700}));
+  for(const r of rows){if(group&&r[group]!==last){last=r[group];y+=y>top?10:0;s.text(0,y+15,last,{b:700,halo:nar});y+=23}
+    s.text(!nar&&group?10:0,y+15,r[label],{halo:nar});const cy=nar?y+28:y+11;
+    cols.forEach((c,i)=>{const b=+r[c.k],lo=+r[c.lo],hi=+r[c.hi],x=xs[i],out=b>dom[1]||b<dom[0],q=typeof c.color==='function'?c.color(r):c.color;s.line(x(lo),cy,x(hi),cy,q,2.5,{op:.5});
+      if(out)s.path(b>0?`M${x(b)+4},${cy}l-9,-5v10Z`:`M${x(b)-4},${cy}l9,-5v10Z`,{fill:q});else s.dot(x(b),cy,5,q,1);
+      s.text(LW+i*(cw+gap)+cw,cy+4.5,sg(b),{a:'end'});
+      s.hit(x.range()[0]-6,y,cw+6,rh,(x(lo)+x(hi))/2,cy,[r[label],(c.name?c.name+': ':'')+sg(b)+'%','95%: '+sg(lo)+' to '+sg(hi)])});y+=rh}
+  const tk=xs[0].ticks(Math.max(3,Math.min(6,Math.floor((cw-VW)/46))));xs.forEach((x,i)=>{s.it[ax[i]].d=`M${x(0)},${top}L${x(0)},${y+4}`;tk.forEach((d)=>s.text(x(d),y+20,plain(d,1),{a:'middle'}))});s.H=y+28;s.aria=aria;return s}
+
+function homesScene(W,d){const rh=34,H=d.length*rh+30,s=scene(W,H),L=Math.ceil(d3.max(d,(r)=>wid(r.type)))+14,x=d3.scaleLinear().domain([0,90]).range([L,W-30]);s.line(x(0),4,x(0),H-24,'axis');
+  x.ticks(W<520?4:9).forEach((v)=>s.text(x(v),H-6,v,{a:'middle'}));
+  d.forEach((r,i)=>{const y=i*rh+18,n=+r.new,o=+r.old,up=n>=o;s.text(0,y+4.5,r.type);s.line(x(o),y,x(n),y,'mut',3,{op:.5});s.dot(x(o),y,6.5,'mut',1);s.dot(x(n),y,6.5,'c0',1);
+    s.text(x(n)+(up?11:-11),y+4.5,n.toFixed(0),{a:up?'start':'end',b:700});s.text(x(o)+(up?-11:11),y+4.5,o.toFixed(0),{a:up?'end':'start',c:'ink2'});
+    s.hit(0,y-17,W,rh,x((n+o)/2),y,[r.type,`New: ${n.toFixed(1)} (${d3.format(',')(+r.new_n)} women surveyed)`,`Older: ${o.toFixed(1)} (${d3.format(',')(+r.old_n)})`])});
+  s.aria='Births per 1,000 women: '+d.map((r)=>`${r.type} new ${(+r.new).toFixed(0)}, older ${(+r.old).toFixed(0)}`).join('; ');return s}
+
+/* each figure: rows in view, and a scene for one panel */
+const num=(r,k)=>({x:+r[k],b:+r.b,lo:+r.lo,hi:+r.hi}),birth=()=>S.o==='lbirths',span=(a,lo,hi)=>[Math.min(0,d3.min(a,lo)??0),Math.max(0,d3.max(a,hi)??1)];
+const SHC={SF:'c0',MF5:'c1',MM:'c2',TOT:'ink'},STC={'Duplex':'c2','3–4 units':'c2','5–9 units':'c1','10–19 units':'c1','20–49 units':'c3','50+ units':'c3','Mobile home':'mut'};
+const VIEW={
+  irf:()=>rowsOf('irf')?.filter((r)=>r.outcome===S.o&&r.fe===S.fe),
+  shocks:()=>rowsOf('shocks')?.filter((r)=>r.shock===S.shock&&r.subset===S.sub&&['r','lhu',S.o].includes(r.outcome)),
+  paths:()=>rowsOf('paths')?.filter((r)=>r.case===S.case&&['s_utot','s_u5',S.o].includes(r.outcome)&&r.gap!==null),
+  robust:()=>rowsOf('robust')?.filter((r)=>r.outcome===S.o),
+  stock:()=>rowsOf('stock')?.filter((r)=>r.outcome===S.o),
+  homes:()=>rowsOf('homes'),
+  summary:()=>rowsOf('summary')?.filter((r)=>r.outcome===S.o),
+  scaled:()=>{const d=rowsOf('scaled')?.filter((r)=>r.fe===S.sfe);return d&&[S.o,'lwom','bpu'].flatMap((o)=>d.filter((r)=>r.outcome===o))},
+  reforms:()=>rowsOf('reforms')?.filter((r)=>r.outcome===S.o)};
+const DRAW={
+  irf:(ds,W)=>{const a=VIEW.irf().filter((r)=>r.type===ds.type).map((r)=>num(r,'years')).sort((p,q)=>p.x-q.x);return lineScene(W,230,a,{dom:birth()?[-4.5,10]:[-4.4,4.4],fix:1,color:ds.c,name:NAME[S.o]})},
+  shock:(ds,W)=>{const o=ds.y==='o'?S.o:ds.y,a=VIEW.shocks().filter((r)=>r.outcome===o).map((r)=>num(r,'years')).sort((p,q)=>p.x-q.x);return a.length?lineScene(W,200,a,{dom:span(a,(r)=>r.lo,(r)=>r.hi),color:ds.y==='o'?SHC[S.shock]:'mut',name:NAME[o],unit:o==='r'?' points':'%',x0:-.5,xl:'Years from shock'}):null},
+  gap:(ds,W)=>{const o=ds.y==='o'?S.o:ds.y,v=VIEW.paths().filter((r)=>r.outcome===o),a=v.map((r)=>({x:+r.year,b:+r.gap})).sort((p,q)=>p.x-q.x);return a.length?lineScene(W,200,a,{dom:span(a,(r)=>r.b,(r)=>r.b),color:ds.y==='o'?'c0':'mut',name:NAME[o]+' gap',unit:ds.y==='o'?'%':' points',x0:+v[0].policy_year,xl:'Year',tl:56}):null},
+  forest:(ds,W)=>{const d=VIEW.robust();return forestScene(W,d,[{name:'Single-family',k:'sf',lo:'sf_lo',hi:'sf_hi',color:'c0'},{name:'Apartments (5+)',k:'mf',lo:'mf_lo',hi:'mf_hi',color:'c1'}],{dom:birth()?[-.75,2.75]:[-1.25,1.25],label:'spec',group:'group',aria:'Estimates by specification: '+d.map((r)=>`${r.spec} ${sg(+r.sf)} and ${sg(+r.mf)}`).join('; ')})},
+  stock:(ds,W)=>{const d=VIEW.stock();return forestScene(W,d,[{name:'',k:'b',lo:'lo',hi:'hi',color:(r)=>STC[r.type]||'c0'}],{dom:birth()?[-1,2.5]:[-2,1.5],label:'type',aria:'Decade change per 1% of stock: '+d.map((r)=>`${r.type} ${sg(+r.b)}`).join('; ')})},
+  homes:(ds,W)=>homesScene(W,VIEW.homes())};
+const SRC={irf:'irf',shock:'shocks',gap:'paths',forest:'robust',stock:'stock',homes:'homes'};
+for(const n of Object.keys(DRAW))dash.draw(n,(el)=>{const g=dash.data(SRC[n]);if(g.status!=='loading')el.classList.remove('dash-skeleton');if(g.status!=='ok'){el.replaceChildren(g.status==='error'?'These figures could not be loaded.':'');return}
+  const s=DRAW[n](el.dataset,el.clientWidth);if(s)toSVG(el,s,s.aria);else el.replaceChildren('No estimate for this combination.')});
+
+/* numbers in the text, lists, and tables */
+dash.draw('fact',(el)=>{const r=rowsOf('facts')?.find((x)=>x.key===el.dataset.where.slice(4));if(!r){el.textContent='—';return}
+  const v=+r.value,f=el.dataset.f;el.textContent=f==='a'?Math.abs(v).toFixed(2):f==='n'?v.toFixed(0):f==='1'?v.toFixed(1):f==='a1'?Math.abs(v).toFixed(1):sg(v)});
+dash.draw('dot',(el)=>{el.style.background=CSSV[el.dataset.c]});
+dash.draw('evn',(el)=>{const r=VIEW.shocks()?.[0];el.textContent=r?String(r.events):'—'});
+dash.draw('casename',(el)=>{const r=rowsOf('reforms')?.find((x)=>x.case===S.case);el.textContent=r?`${r.case}, ${r.year}`:'—'});
+dash.draw('caselist',(el)=>{const d=rowsOf('reforms');if(!d)return;el.replaceChildren(...d.filter((r)=>r.outcome==='lgfr').map((r)=>new Option(r.case+', '+r.year,r.case)));el.value=S.case;el.onchange=()=>{pickCase=el.value;dash.draw('gap');dash.draw('casename')}});
+function rowsTo(el,rows,F,cls){el.replaceChildren(...(rows||[]).map((r,i)=>{const tr=document.createElement('tr');tr.dataset.key=encodeURIComponent(r.id);tr.append(...Object.keys(F).map((k)=>{const td=document.createElement('td');td.textContent=F[k](r[k],r,i);cls(td,k,r,i,tr);return td}));return tr}))}
+const same=(v)=>v,neg=(v)=>String(v).replace(/-/g,'−');
+dash.draw('summary',(el)=>rowsTo(el,VIEW.summary(),{test:same,sf:same,mf:same,says:same},(td,k)=>{if(k==='sf'||k==='mf')td.className='r'}));
+dash.draw('scaled',(el)=>{const d=VIEW.scaled(),first=(i)=>!i||d[i-1].outcome!==d[i].outcome;rowsTo(el,d,{outcome:(v,r,i)=>first(i)?NAME[v]+(v==='bpu'?'':', %'):'',type:same,y3:neg,y4:neg,y5:neg,y7:neg,y10:neg},(td,k,r,i,tr)=>{if(k[0]==='y')td.className='r';if(k==='outcome')td.style.fontWeight=700;if(i&&first(i))tr.className='g'})});
+dash.draw('reforms',(el)=>rowsTo(el,VIEW.reforms(),{case:same,year:String,margin:same,permits:(v)=>sg(+v),permits_p:(v)=>(+v).toFixed(2),est:(v)=>sg(+v,1),est_p:(v)=>(+v).toFixed(2),band:(v)=>(+v).toFixed(1)},(td,k,r)=>{if(k!=='case')td.className=k==='margin'?'nw':'r';if((k==='permits'&&+r.permits_p<.1)||(k==='est'&&+r.est_p<.1))td.style.fontWeight=700}));
+
+/* wording that depends on what is picked: every version is in the page, and this shows the right one */
+function sync(){document.querySelectorAll('.hp [data-when]').forEach((e)=>{const [k,v]=e.dataset.when.split(':');const s=S[k];e.hidden=!(k==='o'?v.split(' ').includes(s):v===s)});
+  document.querySelectorAll('.hp-seg button').forEach((b)=>b.setAttribute('aria-pressed',String(b.dataset.o===S.o)))}
+const redraw=(names)=>{sync();names.forEach((n)=>dash.draw(n))};
+document.querySelectorAll('.hp-seg button').forEach((b)=>b.addEventListener('click',()=>{pickO=b.dataset.o;redraw(['irf','shock','gap','forest','stock','summary','scaled','reforms'])}));
+const on=(id,names,fn)=>document.querySelectorAll('#'+id).forEach((e)=>e.addEventListener('change',()=>{fn?.(e);redraw(names)}));
+on('irf-fe',['irf']);on('sc-fe',['scaled']);on('ev-g',['shock','evn']);
+on('ev-s',['shock','evn'],(e)=>document.querySelectorAll('#ev-g').forEach((g)=>{const t=e.value==='TOT';for(const o of g.options)if(o.value.endsWith('-like'))o.disabled=t;if(t&&g.value.endsWith('-like'))g.value='all'}));
+sync();
+
+/* downloads */
+const shown=(n)=>n.nodeType===3?n.data:n.nodeType!==1||n.hidden||n.classList.contains('hp-pg')?'':[...n.childNodes].map(shown).join('');
+const words=(root,q)=>[...root.querySelectorAll(q)].map((n)=>shown(n).replace(/\s+/g,' ').trim()).filter(Boolean);
+const slug=(t)=>t.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
+function fileName(f){const o={lgfr:'gfr',lcbr:'cbr',lbirths:'births',lsfr:'age-standardized'}[S.o];return ['permits-fertility',{irf:'before-after',shocks:'shocks',paths:'reform',robust:'robustness',stock:'decade-stock',homes:'homes',summary:'five-tests',scaled:'per-1pct',reforms:'reforms'}[f],...(f==='homes'?[]:[o]),...({irf:[S.fe],shocks:[S.shock.toLowerCase(),slug(S.sub)],paths:[slug(S.case)],scaled:[S.sfe]}[f]||[])].join('_')}
+const LABEL={outcome:NAME,type:{u1:'Single-family',u24:'2–4 units',uS:'5+ units, averaging under 30 per building',uL:'5+ units, averaging 30+ per building'},shock:{SF:'Single-family surge',MF5:'Apartment (5+) surge',MM:'2–4 unit surge',TOT:'Collapse in all permits'},fe:{state:'State x year',cz:'Commuting zone x year',trend:'State x year plus county trends'}};
+function csvFile(card){const f=card.dataset.fig,d=VIEW[f]();if(!d?.length)return null;const q=(v)=>v===null||v===undefined?'':/[",\r\n]/.test(String(v))?'"'+String(v).replace(/"/g,'""')+'"':String(v);
+  const cols=Object.keys(d[0]).filter((c)=>c!=='id'&&!(f==='scaled'&&/^y\d/.test(c)));return {filename:fileName(f)+'.csv',data:'\ufeff'+[cols,...d.map((r)=>cols.map((c)=>LABEL[c]?.[r[c]]??r[c]))].map((r)=>r.map(q).join(',')).join('\r\n')+'\r\n'}}
+function tableScene(W,tb){const s=scene(W,0),cell=(c)=>({t:shown(c).trim(),r:c.classList.contains('r'),b:c.tagName==='TH'||+c.style.fontWeight===700?700:400}),head=[...tb.tHead.rows[0].cells].map(cell),body=[...tb.tBodies[0].rows].map((r)=>[...r.cells].map(cell)),n=head.length,fz=13,g=16;
+  const nat=head.map((h,i)=>Math.max(...body.map((r)=>wid(r[i].t,fz,r[i].b)),h.r?Math.max(...h.t.split(' ').map((q)=>wid(q,fz,700)),Math.min(96,wid(h.t,fz,700))):wid(h.t,fz,700))),room=W-g*(n-1),tx=head.map((h,i)=>i).filter((i)=>!head[i].r),fix=d3.sum(nat.filter((v,i)=>head[i].r)),ts=d3.sum(tx,(i)=>nat[i]);
+  let w=nat.slice();if(fix+ts>room){let left=room-fix,big=tx.slice();for(let k=0;k<4;k++){const share=left/big.length,small=big.filter((i)=>nat[i]<=share);if(!small.length)break;small.forEach((i)=>{left-=nat[i]});big=big.filter((i)=>!small.includes(i))}const bs=d3.sum(big,(i)=>nat[i]);big.forEach((i)=>{w[i]=left*nat[i]/bs})}else{const ex=(room-fix-ts)/n;w=w.map((v)=>v+ex)}
+  const x=[];w.reduce((a,v,i)=>(x[i]=a,a+v+g),0);let y=0;const put=(cells,rule,low)=>{const L=cells.map((c,i)=>wrap(c.t,w[i]+.5,fz,c.b)),h=Math.max(1,...L.map((l)=>l.length));L.forEach((l,i)=>l.forEach((t,k)=>s.text(cells[i].r?x[i]+w[i]:x[i],y+17+(k+(low?h-l.length:0))*16.5,t,{a:cells[i].r?'end':'start',s:fz,b:cells[i].b})));y+=h*16.5+11;s.line(0,y,W,y,rule)};
+  put(head,'axis',1);body.forEach((r)=>put(r,'rule'));s.H=y+4;return s}
+const image=(src)=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+async function pngFile(card){const f=card.dataset.fig;if(!VIEW[f]()?.length)return null;if(window.HP_IFS?.ready)await window.HP_IFS.ready;
+  const W=1200,P=56,IW=W-2*P,R=2,T=36,U=21,F=16,k=+card.dataset.k||1.3;
+  const tl=words(card,'.hp-ft').flatMap((t)=>wrap(t,IW,T,700)),sl=words(card,'.hp-fs').flatMap((t)=>wrap(t,IW,U,400)),lw=window.HP_IFS?150:0,lh=lw*210/480;
+  const fl=[...words(card,'.hp-src'),...words(card,'.hp-nt').map((t)=>'Note: '+t)].flatMap((t)=>wrap(t,IW-lw-40,F,400));
+  const jobs=[];let y=P+tl.length*44+6+sl.length*29+22;const top=y,key=[...card.querySelectorAll('.hp-key>span')].map((q)=>({c:q.dataset.c,t:shown(q).trim()}));if(key.length)y+=38;
+  const tb=card.querySelector('table');
+  if(tb){const s=tableScene(IW/k,tb);jobs.push([s,P,y,k]);y+=s.H*k}
+  else{const els=[...card.querySelectorAll('.hp-c[data-draw]')],nc=+card.dataset.cols||1,G=nc>1?34:0,cw=(IW-G*(nc-1))/nc,pt=els.map((e)=>{const h=e.parentElement.querySelector(':scope>.hp-pt');return h?wrap(shown(h).trim(),cw,20,700):[]});
+    for(let i=0;i<els.length;i+=nc){const row=els.slice(i,i+nc),th=Math.max(...pt.slice(i,i+nc).map((q)=>q.length))*26;let mh=0;row.forEach((e,j)=>{const s=DRAW[e.dataset.draw](e.dataset,cw/k);if(!s)return;jobs.push([s,P+j*(cw+G),y+th+(th?8:0),k,pt[i+j],y]);mh=Math.max(mh,s.H*k)});y+=th+(th?8:0)+mh+(i+nc<els.length?26:0)}}
+  y+=30;const fh=Math.max(fl.length*22,lh),H=Math.ceil(y+fh+P-12),cv=document.createElement('canvas');cv.width=W*R;cv.height=H*R;const g=cv.getContext('2d');g.scale(R,R);g.fillStyle=IFS.panel;g.fillRect(0,0,W,H);
+  const say=(l,x,yy,s,b,c,lh)=>{g.font=`${b} ${s}px ${FAM}`;g.fillStyle=c;g.textAlign='left';g.textBaseline='alphabetic';l.forEach((t,i)=>g.fillText(t,x,yy+i*lh))};
+  say(tl,P,P+30,T,700,IFS.ink,44);say(sl,P,P+tl.length*44+26,U,400,IFS.ink,29);
+  let kx=P;key.forEach((q)=>{g.beginPath();g.arc(kx+9,top+10,9,0,7);g.fillStyle=IFS[q.c];g.fill();say([q.t],kx+27,top+17,19,400,IFS.ink,0);kx+=27+g.measureText(q.t).width+34});
+  for(const [s,x,yy,kk,pt,py] of jobs){if(pt?.length)say(pt,x,py+20,20,700,IFS.ink,26);toCanvas(g,s,x,yy,kk)}
+  say(fl,P,y+fh-(fl.length-1)*22-5,F,400,IFS.src,22);
+  if(lw){const im=await image(window.HP_IFS.logo),c=document.createElement('canvas');c.width=lw*R;c.height=Math.round(lh*R);const q=c.getContext('2d');q.drawImage(im,0,0,c.width,c.height);q.globalCompositeOperation='source-in';q.fillStyle=IFS.logo;q.fillRect(0,0,c.width,c.height);g.drawImage(c,W-P-lw,y+fh-lh,lw,lh)}
+  const b=await new Promise((ok,no)=>cv.toBlob((v)=>v?ok(v):no(new Error('png')),'image/png'));return {filename:fileName(f)+'.png',data:b}}
+let saver=null;
+document.querySelectorAll('.hp-dlb').forEach((b)=>b.addEventListener('click',async()=>{const card=b.closest('.hp-card');if(!card||!saver)return;const all=[...document.querySelectorAll('.hp-dlb')],msg=(v)=>card.querySelectorAll('.hp-dlm').forEach((m)=>{m.hidden=!v});all.forEach((q)=>{q.disabled=true});msg(false);
+  try{const f=await (b.dataset.dl==='csv'?csvFile(card):pngFile(card));if(!f)msg(true);else await saver.save(f)}catch(e){if(e?.code!=='declined')msg(true)}finally{all.forEach((q)=>{q.disabled=false})}}));
+try{window.claude?.use?.('downloads').then((n)=>{saver=n||null;document.querySelectorAll('.hp-dl').forEach((r)=>{r.hidden=!n})},()=>{})}catch(e){/* no downloads in this view */}
+if(window.HP_IFS){document.querySelectorAll('.hp').forEach((r)=>{r.style.setProperty('--hp-logo-img','url("'+window.HP_IFS.logo+'")');r.classList.add('hp-has-logo')});window.HP_IFS.ready?.then(()=>Object.keys(DRAW).forEach((n)=>dash.draw(n)))}
+</script>

@@ -31,10 +31,10 @@ def spec(n,y0='lgfr'):
     if 'f' in k: d=d[k['f'](d)]
     r=fitiv(d,'dy',en,ins,fe=k.get('fe',('st#year',)),ctrl=ct,w=k.get('w','wt'),cl=k.get('cl','st')); return [('spec' if y0=='lgfr' else 'spec:'+y0,n,v,r['b']['c_'+v],r['se']['c_'+v],r['F']['c_'+v],r['n'],r['G']) for v in VS]
 def bsize(a):
-    fe,y,h=a; d=panel(); b=d.bsize5; V=['u1','u24','uA','uB','uC']; d['u24']=d.u2+d.u34
-    for nm,lo,hi in (('uA',0,12),('uB',12,30),('uC',30,1e9)): d[nm]=np.where((b>=lo)&(b<hi),d.u5,0.0)
+    fe,y,h,cuts=a; d=panel(); b=d.bsize5; d['u24']=d.u2+d.u34; V=['u1','u24']; e=(0,)+cuts+(1e9,)  # cuts in average units per permitted 5+ building
+    for lo,hi in zip(e[:-1],e[1:]): nm=f'u5_{lo}+' if hi==1e9 else f'u5_{lo}-{hi-1}'; V.append(nm); d[nm]=np.where((b>=lo)&(b<hi),d.u5,0.0)
     for v in V: d['s_'+v]=(100*d[v]/d.hu_l1).where(d.year>=1990)
-    d,en,ins,ct=build(d,y,V,h=h); r=fitiv(d[Sm(d)],'dy',en,ins,fe=fe,ctrl=ct); return [('bsize',f'{"+".join(fe)}|{y}|h{h}',v,r['b']['c_'+v],r['se']['c_'+v],r['F']['c_'+v],r['n'],r['G']) for v in V]
+    d,en,ins,ct=build(d,y,V,h=h); r=fitiv(d[Sm(d)],'dy',en,ins,fe=fe,ctrl=ct); return [('bsize',f'{"+".join(fe)}|{y}|h{h}|cut{"-".join(map(str,cuts))}',v,r['b']['c_'+v],r['se']['c_'+v],r['F']['c_'+v],r['n'],r['G']) for v in V]
 def bartik(a):
     fe,h,y=a; d=panel(); d['uM']=d.u2+d.u34+d.u5; V=['u1','uM']; d['s_uM']=100*d.uM/d.hu_l1; z=[]
     N=d.groupby('year')[V].sum(); S=d.groupby(['st','year'])[V].sum()
@@ -48,9 +48,14 @@ def perm(seed):
     q=d[d.main]; W=q.set_index(['fips','year'])[['s_'+v for v in VS]]; d=q.reset_index(drop=True).copy(); new=W.reindex(pd.MultiIndex.from_arrays([d.fips.map(mp),d.year])).values
     for i,v in enumerate(VS): d['s_'+v]=new[:,i]; d[v]=d['s_'+v]*d.hu_l1/100
     d,en,ins,ct=build(d,'lgfr',VS); r=fitiv(d[Sm(d)],'dy',en,ins,fe=('st#year',),ctrl=ct); return [('perm',str(seed),v,r['b']['c_'+v],r['se']['c_'+v],0,r['n'],r['G']) for v in VS]
-if __name__=='__main__':
+BS=[(f,y,h,c) for f in (('st#year',),('cz#year',),('st#year','fips')) for y in ('lgfr','lcbr','lbirths','lsfr') for h in (4,7,10) for c in ((15,),(15,30))]
+if __name__=='__main__' and sys.argv[1:]==['bsize']:  # rerun only the building-size split
+    with ProcessPoolExecutor(8) as ex: out=sum(ex.map(bsize,BS),[])
+    n=pd.DataFrame(out,columns=['set','spec','v','b','se','F','n','G']); n['p']=[pval(b,s,g) for b,s,g in zip(n.b,n.se,n.G)]; o=pd.read_csv('output/x7_robust.csv'); pd.concat([o[o.set!='bsize'],n]).to_csv('output/x7_robust.csv',index=False)
+    n['t']=[f'{b:.2f}{star(p)}({s:.2f})' for b,p,s in zip(n.b,n.p,n.se)]; print(n.pivot_table(index='spec',columns='v',values='t',aggfunc='first',sort=False).to_string())
+elif __name__=='__main__':
     with ProcessPoolExecutor(8) as ex:
-        F=[ex.submit(spec,n,y0) for y0 in ('lgfr','lcbr','lbirths','lsfr') for n in SPEC if y0=='lgfr' or 'y' not in SPEC[n]]+[ex.submit(bartik,(f,4,y)) for f in (('st#year','fips'),('st#year',)) for y in ('lcbr','lbirths','lsfr')]+[ex.submit(bsize,(f,y,h)) for f in (('st#year',),('cz#year',),('st#year','fips')) for y in ('lgfr','lsfr') for h in (4,7)]+[ex.submit(bartik,(f,h,y)) for f in (('year','fips'),('st#year','fips'),('st#year',)) for h in (4,7) for y in ('lgfr',)]+[ex.submit(perm,s) for s in range(200)]
+        F=[ex.submit(spec,n,y0) for y0 in ('lgfr','lcbr','lbirths','lsfr') for n in SPEC if y0=='lgfr' or 'y' not in SPEC[n]]+[ex.submit(bartik,(f,4,y)) for f in (('st#year','fips'),('st#year',)) for y in ('lcbr','lbirths','lsfr')]+[ex.submit(bsize,j) for j in BS]+[ex.submit(bartik,(f,h,y)) for f in (('year','fips'),('st#year','fips'),('st#year',)) for h in (4,7) for y in ('lgfr',)]+[ex.submit(perm,s) for s in range(200)]
         out=sum([f.result() for f in F],[])
     o=pd.DataFrame(out,columns=['set','spec','v','b','se','F','n','G']); o['p']=[pval(b,s,g) for b,s,g in zip(o.b,o.se,o.G)]; o.to_csv('output/x7_robust.csv',index=False); o['t']=[f'{b:.2f}{star(p)}({s:.2f})' for b,p,s in zip(o.b,o.p,o.se)]
     q=o[o.set=='spec']; print(q.pivot_table(index='spec',columns='v',values='t',aggfunc='first',sort=False).join(q.groupby('spec').n.first()).to_string())

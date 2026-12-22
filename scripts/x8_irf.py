@@ -3,11 +3,11 @@ import sys; sys.path.insert(0,'scripts')
 from lib import *
 from x7_robust import build, Sm
 from concurrent.futures import ProcessPoolExecutor
-VS=['u1','u2','u34','u5']
+VS=['u1','u2','u34','u5']; CUT=15  # county-years split by average units per permitted 5+ building
 def irf(a):
     y,fe,h,grp=a; d=panel(); b=d.bsize5
     if grp=='size':
-        d['u24']=d.u2+d.u34; V=['u1','u24','uS','uL']; d['uS']=np.where(b<30,d.u5,0.0); d['uL']=np.where(b>=30,d.u5,0.0)
+        d['u24']=d.u2+d.u34; V=['u1','u24','uS','uL']; d['uS']=np.where(b<CUT,d.u5,0.0); d['uL']=np.where(b>=CUT,d.u5,0.0)
         for v in V: d['s_'+v]=(100*d[v]/d.hu_l1).where(d.year>=1990)
     else: V=VS
     d['dy']=100*(shift(d,y,-h)-d[y]); ct=[]

@@ -17,7 +17,7 @@ Percent change for each 1% added to a county's housing stock, compared with othe
 
 \* p<0.10, \*\* p<0.05, \*\*\* p<0.01.
 
-- Fertility rates rise where houses go up. Large apartment buildings show no gain.
+- Fertility rates rise where houses go up. Buildings with 5+ units show no gain overall. Where new 5+ buildings average under 15 units, the GFR does rise (+0.58% by year 7). Where they average 15 or more, it hardly moves (−0.04%).
 - Births rise more than rates do, mostly because there are more women.
 - The single-family effect on the GFR is about what I would expect if new houses filled with families from elsewhere (0.63% expected, 0.69% estimated).
 - When I use only the part of local permitting predicted by national building booms, the effect on fertility rates disappears. Births still rise.
@@ -81,7 +81,7 @@ In these files `lgfr`, `lcbr`, `lbirths`, and `lsfr` are the logs of the GFR, CB
 - The 2000 and 2010 transition years come from Census evaluation files. 2010 can show a one-year blip in single counties for that reason.
 - The last two or three years are provisional. In past releases they moved by about 4–8% on average per county.
 - Permits are missing for about 4% of county-years, mostly rural counties with no permit system.
-- Permits for 5+ units are not split by size. `permits_5plus / bldgs_5plus` gives average units per building.
+- Permits for 5+ units are not split by size. `permits_5plus / bldgs_5plus` gives average units per building. The page splits county-years at an average of 15 units: all of a county's 5+ units in a year go in one group, so either group can include some buildings of other sizes. The 15-unit line is my choice, not a Census category. In `output/x8_irf.csv`, `uS` is under 15 and `uL` is 15 or more. In `output/x7_robust.csv`, the `bsize` rows use that split and a three-way one (under 15, 15–29, and 30 or more).
 - Boundaries follow the older counties. Connecticut's planning regions are mapped back to counties, and a few splits and mergers are pooled (Broomfield with Boulder, Alaska areas, Bedford city, and others).
 - The AHS public file has no county codes, so it is only a national check. County stock comes from the censuses, Census housing unit estimates, and the ACS.
 

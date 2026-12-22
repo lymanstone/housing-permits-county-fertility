@@ -26,8 +26,9 @@ html[data-mode="dark"] .hp{--hp-c0:#A29EF7;--hp-c1:#FFB77C;--hp-c2:#7773AE;--hp-
 .hp-ctl select{max-width:100%;font-family:inherit}
 .hp-g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .hp-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.hp-pt{font-family:inherit;font-size:14px;font-weight:700;margin:0 0 4px;line-height:1.3;min-height:2.6em}
-.hp-g3 .hp-pt{min-height:0}
+.hp-pt{font-family:inherit;font-size:14px;font-weight:700;margin:0 0 4px;line-height:1.3}
+.hp-g4>div{display:flex;flex-direction:column;min-width:0}
+.hp-g4 .hp-c{margin-top:auto}
 .hp-c{position:relative;min-height:190px}
 .hp-c svg{display:block;width:100%;overflow:visible}
 .hp-c text{font-family:'HP Sans',Lato,'Helvetica Neue',Arial,sans-serif;font-variant-numeric:tabular-nums}

@@ -16,7 +16,7 @@ h=re.sub(r'\[\[(\w+):(\w+)\]\]',fact,h); assert '[[' not in h and '{{' not in h
 css,js=rd('page/style.css'),rd('page/app.js')
 open('publish/index.html','w',encoding='utf8',newline='\n').write(f'<meta name="dash-one-writer">\n<meta name="dash-form" content="freeform">\n<script src="hp-ifs.js"></script>\n<style>\n{css}</style>\n{h}<script>\n{js}</script>\n')
 # standalone copy: the same page with a small stand-in for the artifact runtime
-D={n:json.load(open(f'publish/{n}.json',encoding='utf8'))['rows'] for n in ('irf','scaled','robust','shocks','reforms','paths','homes','stock','summary','facts')}
+D={n:json.load(open(f'publish/{n}.json',encoding='utf8'))['rows'] for n in ('irf','scaled','robust','shocks','reforms','paths','homes','typegap','stock','summary','facts')}
 esc=lambda s: s.replace('</script','<\\/script')
 os.makedirs('site',exist_ok=True)
 T=rd('page/shell.html').replace('%%CSS%%',css).replace('%%BODY%%',h)

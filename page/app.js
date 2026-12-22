@@ -81,6 +81,7 @@ const VIEW={
   robust:()=>rowsOf('robust')?.filter((r)=>r.outcome===S.o),
   stock:()=>rowsOf('stock')?.filter((r)=>r.outcome===S.o),
   homes:()=>rowsOf('homes'),
+  typegap:()=>rowsOf('typegap'),
   summary:()=>rowsOf('summary')?.filter((r)=>r.outcome===S.o),
   scaled:()=>{const d=rowsOf('scaled')?.filter((r)=>r.fe===S.sfe);return d&&[S.o,'lwom','bpu'].flatMap((o)=>d.filter((r)=>r.outcome===o))},
   reforms:()=>rowsOf('reforms')?.filter((r)=>r.outcome===S.o)};
@@ -97,7 +98,7 @@ for(const n of Object.keys(DRAW))dash.draw(n,(el)=>{const g=dash.data(SRC[n]);if
 
 /* numbers in the text, lists, and tables */
 dash.draw('fact',(el)=>{const r=rowsOf('facts')?.find((x)=>x.key===el.dataset.where.slice(4));if(!r){el.textContent='—';return}
-  const v=+r.value,f=el.dataset.f;el.textContent=f==='a'?Math.abs(v).toFixed(2):f==='n'?v.toFixed(0):f==='1'?v.toFixed(1):f==='a1'?Math.abs(v).toFixed(1):sg(v)});
+  const v=+r.value,f=el.dataset.f;el.textContent=f==='a'?Math.abs(v).toFixed(2):f==='n'?v.toFixed(0):f==='1'?v.toFixed(1):f==='a1'?Math.abs(v).toFixed(1):f==='s1'?sg(v,1):sg(v)});
 dash.draw('dot',(el)=>{el.style.background=CSSV[el.dataset.c]});
 dash.draw('evn',(el)=>{const r=VIEW.shocks()?.[0];el.textContent=r?String(r.events):'—'});
 dash.draw('casename',(el)=>{const r=rowsOf('reforms')?.find((x)=>x.case===S.case);el.textContent=r?`${r.case}, ${r.year}`:'—'});
@@ -105,6 +106,7 @@ dash.draw('caselist',(el)=>{const d=rowsOf('reforms');if(!d)return;el.replaceChi
 function rowsTo(el,rows,F,cls){el.replaceChildren(...(rows||[]).map((r,i)=>{const tr=document.createElement('tr');tr.dataset.key=encodeURIComponent(r.id);tr.append(...Object.keys(F).map((k)=>{const td=document.createElement('td');td.textContent=F[k](r[k],r,i);cls(td,k,r,i,tr);return td}));return tr}))}
 const same=(v)=>v,neg=(v)=>String(v).replace(/-/g,'−');
 dash.draw('summary',(el)=>rowsTo(el,VIEW.summary(),{test:same,sf:same,mf:same,says:same},(td,k)=>{if(k==='sf'||k==='mf')td.className='r'}));
+dash.draw('typegap',(el)=>rowsTo(el,VIEW.typegap(),{held:same,house_apt:neg,house_new_old:neg,apt_new_old:neg},(td,k)=>{if(k!=='held')td.className='r'}));
 dash.draw('scaled',(el)=>{const d=VIEW.scaled(),first=(i)=>!i||d[i-1].outcome!==d[i].outcome;rowsTo(el,d,{outcome:(v,r,i)=>first(i)?NAME[v]+(v==='bpu'?'':', %'):'',type:same,y3:neg,y4:neg,y5:neg,y7:neg,y10:neg},(td,k,r,i,tr)=>{if(k[0]==='y')td.className='r';if(k==='outcome')td.style.fontWeight=700;if(i&&first(i))tr.className='g'})});
 dash.draw('reforms',(el)=>rowsTo(el,VIEW.reforms(),{case:same,year:String,margin:same,permits:(v)=>sg(+v),permits_p:(v)=>(+v).toFixed(2),est:(v)=>sg(+v,1),est_p:(v)=>(+v).toFixed(2),band:(v)=>(+v).toFixed(1)},(td,k,r)=>{if(k!=='case')td.className=k==='margin'?'nw':'r';if((k==='permits'&&+r.permits_p<.1)||(k==='est'&&+r.est_p<.1))td.style.fontWeight=700}));
 
@@ -122,10 +124,10 @@ sync();
 const shown=(n)=>n.nodeType===3?n.data:n.nodeType!==1||n.hidden||n.classList.contains('hp-pg')?'':[...n.childNodes].map(shown).join('');
 const words=(root,q)=>[...root.querySelectorAll(q)].map((n)=>shown(n).replace(/\s+/g,' ').trim()).filter(Boolean);
 const slug=(t)=>t.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
-function fileName(f){const o={lgfr:'gfr',lcbr:'cbr',lbirths:'births',lsfr:'age-standardized'}[S.o];return ['permits-fertility',{irf:'before-after',shocks:'shocks',paths:'reform',robust:'robustness',stock:'decade-stock',homes:'homes',summary:'five-tests',scaled:'per-1pct',reforms:'reforms'}[f],...(f==='homes'?[]:[o]),...({irf:[S.fe],shocks:[S.shock.toLowerCase(),slug(S.sub)],paths:[slug(S.case)],scaled:[S.sfe]}[f]||[])].join('_')}
+function fileName(f){const o={lgfr:'gfr',lcbr:'cbr',lbirths:'births',lsfr:'age-standardized'}[S.o];return ['permits-fertility',{irf:'before-after',shocks:'shocks',paths:'reform',robust:'robustness',stock:'decade-stock',homes:'homes',typegap:'type-gap',summary:'five-tests',scaled:'per-1pct',reforms:'reforms'}[f],...(f==='homes'||f==='typegap'?[]:[o]),...({irf:[S.fe],shocks:[S.shock.toLowerCase(),slug(S.sub)],paths:[slug(S.case)],scaled:[S.sfe]}[f]||[])].join('_')}
 const LABEL={outcome:NAME,type:{u1:'Single-family',u24:'2–4 units',uS:'5+ units, in county-years where new 5+ buildings average under 15 units',uL:'5+ units, in county-years where new 5+ buildings average 15 or more units'},shock:{SF:'Single-family surge',MF5:'Apartment (5+) surge',MM:'2–4 unit surge',TOT:'Collapse in all permits'},fe:{state:'State x year',cz:'Commuting zone x year',trend:'State x year plus county trends'}};
 function csvFile(card){const f=card.dataset.fig,d=VIEW[f]();if(!d?.length)return null;const q=(v)=>v===null||v===undefined?'':/[",\r\n]/.test(String(v))?'"'+String(v).replace(/"/g,'""')+'"':String(v);
-  const cols=Object.keys(d[0]).filter((c)=>c!=='id'&&!(f==='scaled'&&/^y\d/.test(c)));return {filename:fileName(f)+'.csv',data:'\ufeff'+[cols,...d.map((r)=>cols.map((c)=>LABEL[c]?.[r[c]]??r[c]))].map((r)=>r.map(q).join(',')).join('\r\n')+'\r\n'}}
+  const cols=Object.keys(d[0]).filter((c)=>c!=='id'&&!(f==='scaled'&&/^y\d/.test(c))&&!(f==='typegap'&&['house_apt','house_new_old','apt_new_old'].includes(c)));return {filename:fileName(f)+'.csv',data:'\ufeff'+[cols,...d.map((r)=>cols.map((c)=>LABEL[c]?.[r[c]]??r[c]))].map((r)=>r.map(q).join(',')).join('\r\n')+'\r\n'}}
 function tableScene(W,tb){const s=scene(W,0),cell=(c)=>({t:shown(c).trim(),r:c.classList.contains('r'),b:c.tagName==='TH'||+c.style.fontWeight===700?700:400}),head=[...tb.tHead.rows[0].cells].map(cell),body=[...tb.tBodies[0].rows].map((r)=>[...r.cells].map(cell)),n=head.length,fz=13,g=16;
   const nat=head.map((h,i)=>Math.max(...body.map((r)=>wid(r[i].t,fz,r[i].b)),h.r?Math.max(...h.t.split(' ').map((q)=>wid(q,fz,700)),Math.min(96,wid(h.t,fz,700))):wid(h.t,fz,700))),room=W-g*(n-1),tx=head.map((h,i)=>i).filter((i)=>!head[i].r),fix=d3.sum(nat.filter((v,i)=>head[i].r)),ts=d3.sum(tx,(i)=>nat[i]);
   let w=nat.slice();if(fix+ts>room){let left=room-fix,big=tx.slice();for(let k=0;k<4;k++){const share=left/big.length,small=big.filter((i)=>nat[i]<=share);if(!small.length)break;small.forEach((i)=>{left-=nat[i]});big=big.filter((i)=>!small.includes(i))}const bs=d3.sum(big,(i)=>nat[i]);big.forEach((i)=>{w[i]=left*nat[i]/bs})}else{const ex=(room-fix-ts)/n;w=w.map((v)=>v+ex)}

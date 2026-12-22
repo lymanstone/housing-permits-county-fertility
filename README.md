@@ -19,7 +19,8 @@ Percent change for each 1% added to a county's housing stock, compared with othe
 
 - Fertility rates rise where houses go up. Buildings with 5+ units show no gain overall. Where new 5+ buildings average under 15 units, the GFR does rise (+0.58% by year 7). Where they average 15 or more, it hardly moves (−0.04%).
 - Births rise more than rates do, mostly because there are more women.
-- The single-family effect on the GFR is about what I would expect if new houses filled with families from elsewhere (0.63% expected, 0.69% estimated).
+- The single-family effect on the GFR is about what the women living in the new houses would produce on their own (0.63% expected, 0.69% estimated). That does not show whether the births are extra. Birth rates in new houses are measured after women move in, so they already include any births the house made possible.
+- Who lives there explains only part of the difference by type of home. Women in new detached houses had 49 more births per 1,000 than women in new buildings with 50 or more units. The gap is 28 when they match on age, marriage, race, education, birthplace, and local area, and 15 when they also match on bedrooms.
 - When I use only the part of local permitting predicted by national building booms, the effect on fertility rates disappears. Births still rise.
 - None of 16 reforms and tax deadlines was followed by a detectable gain in any of the four outcomes over the main window (years 2–8). That is weak evidence, since a typical case would need a GFR change of about 9% to stand out.
 
@@ -63,6 +64,7 @@ So permits for houses are good predictors of local births, but this does not sho
 | `x6_*.csv`, `x6b_late.csv` | Reforms: synthetic controls, placebo tests, and later years |
 | `x7_robust.csv`, `x8_het.csv` | Robustness checks and types of county |
 | `x9_*.csv` | Births by type and age of home (ACS), and the national stock (AHS) |
+| `x10_typegap.csv`, `x10_levels.csv` | What the birth gap between houses and large apartment buildings is made of (ACS) |
 
 In these files `lgfr`, `lcbr`, `lbirths`, and `lsfr` are the logs of the GFR, CBR, births, and age-standardized fertility. `u1`, `u2`, `u34`, and `u5` are permits for buildings with 1, 2, 3–4, and 5+ units.
 
@@ -91,7 +93,7 @@ Run each script from the project folder with `python -E -X utf8 -P scripts/<name
 
 `x2_lp.py`, `x3_scaled.py`, `x4_agg.py`, `x5_shocks.py`, `x5b_nodisaster.py`, `x6_reforms.py`, `x6b_late.py`, `x7_robust.py`, `x8_irf.py`, `y1_publish.py`, and `y2_page.py`, which writes the page to `site/index.html`.
 
-The earlier steps need the source files. `00_hud.py`, `01_components.py`, and `02_panel.py` build the panel. `x6a_reformmap.py` maps the reform trackers to counties, and `x9_pums.py` reads ACS microdata. `01_components.py` also reads national age-specific birth rates, and `x9_pums.py` reads its microdata, from folders outside this one, so change those paths first. `t_engine.py` checks the fixed-effects code in `lib.py` against pyfixest.
+The earlier steps need the source files. `00_hud.py`, `01_components.py`, and `02_panel.py` build the panel. `x6a_reformmap.py` maps the reform trackers to counties, and `x9_pums.py` and `x10_typegap.py` read ACS microdata. `01_components.py` also reads national age-specific birth rates, and the two ACS scripts read their microdata, from folders outside this one, so change those paths first. `t_engine.py` checks the fixed-effects code in `lib.py` against pyfixest.
 
 They need numpy, pandas, scipy, and pyarrow. The two reform trackers and the parking tracker belong to their owners, so I left out their files and kept only the county list built from them.
 

@@ -1,11 +1,12 @@
 const OY=['lgfr','lcbr','lbirths','lsfr'];
-const NAME={lgfr:'GFR',lcbr:'Crude birth rate',lbirths:'Births',lsfr:'Age-standardized fertility',lwom:'Women ages 15–49',bpu:'Extra births a year per added unit',r:'Permits',lhu:'Stock',s_utot:'All permits',s_u5:'Apartment permits'};
+const NAME={lgfr:'GFR',lcbr:'Crude birth rate',lbirths:'Births',lsfr:'Age-standardized fertility',lwom:'Women ages 15–49',bpu:'Extra births a year per added unit',r:'Permits',lhu:'Stock',s_utot:'All permits',s_u5:'Apartment permits',s_u1:'House permits'};
 const FAM="'HP Sans', Lato, 'Helvetica Neue', Arial, sans-serif";
 const IFS={panel:'#FFF8F3',ink:'#121212',ink2:'#4D5461',src:'#2A2A2A',axis:'#A6A6A6',rule:'#E2DED9',mut:'#898583',c0:'#1C1678',c1:'#FF831D',c2:'#7773AE',c3:'#BE5500',logo:'#1C1678'};
 const CSSV={panel:'var(--color-panel)',ink:'var(--color-fg)',ink2:'var(--color-fg-muted)',axis:'var(--hp-axis)',rule:'var(--hp-rule)',mut:'var(--hp-mut)',c0:'var(--hp-c0)',c1:'var(--hp-c1)',c2:'var(--hp-c2)',c3:'var(--hp-c3)'};
 let pickO='lgfr',pickCase=null;
 const val=(id)=>document.querySelector('#'+id)?.value;
-const S={get o(){return pickO},get fe(){return val('irf-fe')||'state'},get sfe(){return val('sc-fe')||'state'},get shock(){return val('ev-s')||'SF'},get sub(){return val('ev-g')||'all'},get case(){return pickCase??'Nashville downtown code (Davidson Co.)'}};
+const S={get o(){return pickO},get fe(){return val('irf-fe')||'state'},get sfe(){return val('sc-fe')||'state'},get shock(){return val('ev-s')||'SF'},get sub(){return val('ev-g')||'all'},get case(){return pickCase??'Nashville downtown code (Davidson Co.)'},
+  get rfe(){return val('r-fe')||'state'},get rsh(){return val('r-sh')||'up'},get rsub(){return val('r-sub')||'all'},get cty(){return val('c-type')||'u1'},get csz(){return val('c-size')||'one'},get cfe(){return val('c-fe')||'state'},get chold(){return val('c-hold')||'own'},get zhold(){return val('z-hold')||'own'}};
 const sg=(v,d=2)=>{const t=Math.abs(v).toFixed(d);return (+t===0?'':v>0?'+':'−')+t};
 const plain=(v,d=2)=>(v<0?'−':'')+Math.abs(v).toFixed(d);
 const rowsOf=(id)=>{const g=dash.data(id);return g.status==='ok'?g.data:null};
@@ -36,9 +37,9 @@ function toCanvas(g,sc,x,y,k){g.save();g.translate(x,y);g.scale(k,k);for(const m
   g.restore()}
 
 /* line with a 95% band: rows {x,b,lo,hi} */
-function lineScene(W,H,rows,{dom,fix,color,x0=0,name,unit='%',xt=(d)=>d<0?'−'+-d:String(d),xl='Years from permits',tl}){
+function lineScene(W,H,rows,{dom,fix,color,x0=0,name,unit='%',xt=(d)=>d<0?'−'+-d:String(d),xl='Years from permits',tl,d,mark}){
   const s=scene(W,H),y=d3.scaleLinear().domain(dom).range([H-38,8]);if(!fix)y.nice(5);
-  const tk=y.ticks(5),dg=d3.max(tk,(q)=>(String(+q.toFixed(3)).split('.')[1]||'').length),L=Math.ceil(d3.max(tk,(v)=>wid(plain(v,dg))))+8,end=rows[rows.length-1],el=sg(end.b,unit==='%'?1:2);
+  const tk=y.ticks(5),dg=d3.max(tk,(q)=>(String(+q.toFixed(3)).split('.')[1]||'').length),L=Math.ceil(d3.max(tk,(v)=>wid(plain(v,dg))))+8,end=rows[rows.length-1],el=sg(end.b,d??(unit==='%'?1:2)),d2=d??2;
   const x=d3.scaleLinear().domain(d3.extent(rows,(r)=>r.x)).range([L+4,W-wid(el,12.5,700)-9]);
   tk.forEach((v)=>s.text(L-7,y(v)+4,plain(v,dg),{a:'end'}));
   s.line(L,y(0),W,y(0),'axis',1);s.line(x(x0),8,x(x0),H-38,'axis',1,{dash:[4,3]});
@@ -48,11 +49,12 @@ function lineScene(W,H,rows,{dom,fix,color,x0=0,name,unit='%',xt=(d)=>d<0?'−'+
   if(rows[0].lo!==undefined)s.path(d3.area().x((r)=>x(r.x)).y0((r)=>y(cl(r.lo))).y1((r)=>y(cl(r.hi)))(rows),{fill:color,op:.18});
   s.path(d3.line().x((r)=>x(r.x)).y((r)=>y(cl(r.b)))(rows),{stroke:color,w:3,cap:'round'});
   s.text(x(end.x)+6,y(cl(end.b))+4,el,{b:700,halo:1});
-  s.hover={rows,x,y,color,lines:(r)=>[(tl?'':'Year ')+xt(r.x),name+' '+sg(r.b)+unit].concat(r.lo!==undefined?['95%: '+sg(r.lo)+' to '+sg(r.hi)]:[])};
-  s.aria=name+' by year, '+rows.map((r)=>xt(r.x)+': '+sg(r.b)).join(', ');return s}
+  for(const m of rows.filter((r)=>r.x===mark)){const up=m.b>=0;s.dot(x(m.x),y(cl(m.b)),4.5,color,1);s.text(x(m.x),y(cl(m.b))+(up?-13:22),sg(m.b,d2),{a:'middle',b:700,halo:1})}
+  s.hover={rows,x,y,color,lines:(r)=>[(tl?'':'Year ')+xt(r.x),name+' '+sg(r.b,d2)+unit].concat(r.lo!==undefined?['95%: '+sg(r.lo,d2)+' to '+sg(r.hi,d2)]:[])};
+  s.aria=name+' by year, '+rows.map((r)=>xt(r.x)+': '+sg(r.b,d2)).join(', ');return s}
 
 /* rows of estimates with intervals, one column of plot per series, values written at the right */
-function forestScene(W,rows,cols,{dom,label,group,aria}){const nar=W<620,s=scene(W,0),LW=nar?0:Math.min(330,Math.ceil(d3.max(rows,(r)=>wid(r[label])))+(group?26:16)),gap=nar?18:26,VW=42,cw=(W-LW-gap*(cols.length-1))/cols.length,rh=nar?40:23,top=cols.length>1?26:8,ax=[];let y=top,last=null;
+function forestScene(W,rows,cols,{dom,label,group,aria,d=2,td=1,unit='%'}){const nar=W<620,s=scene(W,0),LW=nar?0:Math.min(330,Math.ceil(d3.max(rows,(r)=>wid(r[label])))+(group?26:16)),gap=nar?18:26,VW=42,cw=(W-LW-gap*(cols.length-1))/cols.length,rh=nar?40:23,top=cols.length>1?26:8,ax=[];let y=top,last=null;
   const xs=cols.map((c,i)=>d3.scaleLinear().domain(dom).range([LW+i*(cw+gap)+(nar?15:6),LW+i*(cw+gap)+cw-VW]).clamp(true));s.line(0,0,0,0,'axis');
   xs.forEach((x)=>{ax.push(s.it.length);s.line(0,0,0,0,'axis')});
   if(cols.length>1)cols.forEach((c,i)=>s.text(xs[i].range()[0],12,c.name,{b:700}));
@@ -60,9 +62,9 @@ function forestScene(W,rows,cols,{dom,label,group,aria}){const nar=W<620,s=scene
     s.text(!nar&&group?10:0,y+15,r[label],{halo:nar});const cy=nar?y+28:y+11;
     cols.forEach((c,i)=>{const b=+r[c.k],lo=+r[c.lo],hi=+r[c.hi],x=xs[i],out=b>dom[1]||b<dom[0],q=typeof c.color==='function'?c.color(r):c.color;s.line(x(lo),cy,x(hi),cy,q,2.5,{op:.5});
       if(out)s.path(b>0?`M${x(b)+4},${cy}l-9,-5v10Z`:`M${x(b)-4},${cy}l9,-5v10Z`,{fill:q});else s.dot(x(b),cy,5,q,1);
-      s.text(LW+i*(cw+gap)+cw,cy+4.5,sg(b),{a:'end'});
-      s.hit(x.range()[0]-6,y,cw+6,rh,(x(lo)+x(hi))/2,cy,[r[label],(c.name?c.name+': ':'')+sg(b)+'%','95%: '+sg(lo)+' to '+sg(hi)])});y+=rh}
-  const tk=xs[0].ticks(Math.max(3,Math.min(6,Math.floor((cw-VW)/46))));xs.forEach((x,i)=>{s.it[ax[i]].d=`M${x(0)},${top}L${x(0)},${y+4}`;tk.forEach((d)=>s.text(x(d),y+20,plain(d,1),{a:'middle'}))});s.H=y+28;s.aria=aria;return s}
+      s.text(LW+i*(cw+gap)+cw,cy+4.5,sg(b,d),{a:'end'});
+      s.hit(x.range()[0]-6,y,cw+6,rh,(x(lo)+x(hi))/2,cy,[r[label],(c.name?c.name+': ':'')+sg(b,d)+unit,'95%: '+sg(lo,d)+' to '+sg(hi,d)])});y+=rh}
+  const tk=xs[0].ticks(Math.max(3,Math.min(6,Math.floor((cw-VW)/46))));xs.forEach((x,i)=>{s.it[ax[i]].d=`M${x(0)},${top}L${x(0)},${y+4}`;tk.forEach((q)=>s.text(x(q),y+20,plain(q,td),{a:'middle'}))});s.H=y+28;s.aria=aria;return s}
 
 function homesScene(W,d){const rh=34,H=d.length*rh+30,s=scene(W,H),L=Math.ceil(d3.max(d,(r)=>wid(r.type)))+14,x=d3.scaleLinear().domain([0,90]).range([L,W-30]);s.line(x(0),4,x(0),H-24,'axis');
   x.ticks(W<520?4:9).forEach((v)=>s.text(x(v),H-6,v,{a:'middle'}));
@@ -84,50 +86,86 @@ const VIEW={
   typegap:()=>rowsOf('typegap'),
   summary:()=>rowsOf('summary')?.filter((r)=>r.outcome===S.o),
   scaled:()=>{const d=rowsOf('scaled')?.filter((r)=>r.fe===S.sfe);return d&&[S.o,'lwom','bpu'].flatMap((o)=>d.filter((r)=>r.outcome===o))},
-  reforms:()=>rowsOf('reforms')?.filter((r)=>r.outcome===S.o)};
+  reforms:()=>rowsOf('reforms')?.filter((r)=>r.outcome===S.o),
+  rirf:()=>rowsOf('rirf')?.filter((r)=>r.outcome===S.o&&r.fe===S.rfe),
+  rshocks:()=>rowsOf('rshocks')?.filter((r)=>r.outcome===S.o&&r.shock===S.rsh&&r.subset===S.rsub),
+  rluck:()=>rowsOf('rluck'),
+  rlong:()=>rowsOf('rlong')?.filter((r)=>r.outcome===S.o),
+  rrobust:()=>rowsOf('rrobust')?.filter((r)=>r.outcome===S.o),
+  rforward:()=>rowsOf('rforward')?.filter((r)=>r.outcome===S.o),
+  routside:()=>rowsOf('routside')?.filter((r)=>r.outcome===S.o),
+  comparesize:()=>rowsOf('comparesize')?.filter((r)=>r.outcome===S.o),
+  comparetable:()=>rowsOf('comparetable')?.filter((r)=>r.outcome===S.o),
+  cmp:()=>{const k=rowsOf('comparescale')?.find((r)=>r.outcome===S.o&&r.type===S.cty&&r.fe===S.cfe&&r.size===S.csz);return k&&rowsOf('compare')?.filter((r)=>r.outcome===S.o&&r.type===S.cty&&r.fe===S.cfe&&r.held===S.chold).map((r)=>{const m=+(r.direction==='b2h'?k.births_to_building:k.building_to_births);return {...r,size:S.csz,b:m*r.b,lo:m*r.lo,hi:m*r.hi}})},
+  zoom:()=>rowsOf('compare')?.filter((r)=>r.outcome===S.o&&r.direction==='b2h'&&r.fe==='state'&&r.held===S.zhold).map((r)=>({...r,b:100*r.b,lo:100*r.lo,hi:100*r.hi}))};
+const byx=(p,q)=>p.x-q.x,both=(d)=>span(d,(r)=>+r.lo,(r)=>+r.hi),PERM={u1:'House permits',u24:'2–4 unit permits',uS:'Apartment permits',uL:'Apartment permits',u5:'Apartment permits',utot:'All permits'};
 const DRAW={
   irf:(ds,W)=>{const a=VIEW.irf().filter((r)=>r.type===ds.type).map((r)=>num(r,'years')).sort((p,q)=>p.x-q.x);return lineScene(W,230,a,{dom:birth()?[-4.5,10]:[-4.4,4.4],fix:1,color:ds.c,name:NAME[S.o]})},
   shock:(ds,W)=>{const o=ds.y==='o'?S.o:ds.y,a=VIEW.shocks().filter((r)=>r.outcome===o).map((r)=>num(r,'years')).sort((p,q)=>p.x-q.x);return a.length?lineScene(W,200,a,{dom:span(a,(r)=>r.lo,(r)=>r.hi),color:ds.y==='o'?SHC[S.shock]:'mut',name:NAME[o],unit:o==='r'?' points':'%',x0:-.5,xl:'Years from shock'}):null},
   gap:(ds,W)=>{const o=ds.y==='o'?S.o:ds.y,v=VIEW.paths().filter((r)=>r.outcome===o),a=v.map((r)=>({x:+r.year,b:+r.gap})).sort((p,q)=>p.x-q.x);return a.length?lineScene(W,200,a,{dom:span(a,(r)=>r.b,(r)=>r.b),color:ds.y==='o'?'c0':'mut',name:NAME[o]+' gap',unit:ds.y==='o'?'%':' points',x0:+v[0].policy_year,xl:'Year',tl:56}):null},
   forest:(ds,W)=>{const d=VIEW.robust();return forestScene(W,d,[{name:'Single-family',k:'sf',lo:'sf_lo',hi:'sf_hi',color:'c0'},{name:'Apartments (5+)',k:'mf',lo:'mf_lo',hi:'mf_hi',color:'c1'}],{dom:birth()?[-.75,2.75]:[-1.25,1.25],label:'spec',group:'group',aria:'Estimates by specification: '+d.map((r)=>`${r.spec} ${sg(+r.sf)} and ${sg(+r.mf)}`).join('; ')})},
   stock:(ds,W)=>{const d=VIEW.stock();return forestScene(W,d,[{name:'',k:'b',lo:'lo',hi:'hi',color:(r)=>STC[r.type]||'c0'}],{dom:birth()?[-1,2.5]:[-2,1.5],label:'type',aria:'Decade change per 1% of stock: '+d.map((r)=>`${r.type} ${sg(+r.b)}`).join('; ')})},
-  homes:(ds,W)=>homesScene(W,VIEW.homes())};
-const SRC={irf:'irf',shock:'shocks',gap:'paths',forest:'robust',stock:'stock',homes:'homes'};
-for(const n of Object.keys(DRAW))dash.draw(n,(el)=>{const g=dash.data(SRC[n]);if(g.status!=='loading')el.classList.remove('dash-skeleton');if(g.status!=='ok'){el.replaceChildren(g.status==='error'?'These figures could not be loaded.':'');return}
-  const s=DRAW[n](el.dataset,el.clientWidth);if(s)toSVG(el,s,s.aria);else el.replaceChildren('No estimate for this combination.')});
+  homes:(ds,W)=>homesScene(W,VIEW.homes()),
+  rirf:(ds,W)=>lineScene(W,230,VIEW.rirf().filter((r)=>r.type===ds.type).map((r)=>num(r,'years')).sort(byx),{dom:[-10,10],fix:1,color:ds.c,d:1,name:PERM[ds.type],unit:' homes',xl:'Years from the births'}),
+  rshock:(ds,W)=>{const v=VIEW.rshocks(),y=ds.y,a=v.filter((r)=>r.series===y).map((r)=>num(r,'years')).sort(byx);return a.length?lineScene(W,210,a,{dom:both(v.filter((r)=>(r.series==='births')===(y==='births'))),color:y==='births'?'mut':y==='s_u1'?'c0':'c1',d:y==='births'?1:0,name:y==='births'?NAME[S.o]:NAME[y],unit:y==='births'?'%':' homes',x0:-.5,xl:'Years from the change'}):null},
+  rluck:(ds,W)=>{const v=VIEW.rluck();return lineScene(W,220,v.filter((r)=>r.type===ds.type).map((r)=>num(r,'years')).sort(byx),{dom:both(v),color:ds.c,d:0,name:PERM[ds.type],unit:' homes',x0:-.5,mark:4,xl:'Years from the births'})},
+  rlong:(ds,W)=>{const v=VIEW.rlong();return lineScene(W,220,v.filter((r)=>r.type===ds.type).map((r)=>num(r,'years')).sort(byx),{dom:both(v),color:ds.c,d:1,name:PERM[ds.type],unit:' homes',xl:'Years from the births'})},
+  rforest:(ds,W)=>{const d=VIEW.rrobust();return forestScene(W,d,[{name:'Houses',k:'sf',lo:'sf_lo',hi:'sf_hi',color:'c0'},{name:'Apartments (5+)',k:'mf',lo:'mf_lo',hi:'mf_hi',color:'c1'}],{dom:[-90,120],label:'spec',group:'group',d:0,td:0,unit:' homes',aria:'Homes per 10,000 by method: '+d.map((r)=>`${r.spec} ${sg(+r.sf,0)} and ${sg(+r.mf,0)}`).join('; ')})},
+  cmp:(ds,W)=>{const v=VIEW.cmp(),b=ds.dir==='b2h',z=S.csz;return lineScene(W,300,v.filter((r)=>r.direction===ds.dir).map((r)=>num(r,'years')).sort(byx),{dom:both(v),color:ds.c,d:z==='one'?(b?3:2):z==='usual'?(b?2:3):1,name:b?PERM[S.cty]:NAME[S.o],mark:4,x0:b?-.5:0,xl:b?'Years from the fertility shock':'Years from the permit shock'})},
+  zoom:(ds,W)=>{const v=VIEW.zoom();return lineScene(W,220,v.filter((r)=>r.type===ds.type).map((r)=>num(r,'years')).sort(byx),{dom:both(v),color:'c1',d:1,name:PERM[ds.type],unit:' homes',x0:-.5,xl:'Years from the births'})}};
+const SRC={irf:'irf',shock:'shocks',gap:'paths',forest:'robust',stock:'stock',homes:'homes',rirf:'rirf',rshock:'rshocks',rluck:'rluck',rlong:'rlong',rforest:'rrobust',cmp:'compare',zoom:'compare'};
+for(const n of Object.keys(DRAW))dash.draw(n,(el)=>{if(el.closest('.hp-view[hidden]'))return;const g=dash.data(SRC[n]);if(g.status!=='loading')el.classList.remove('dash-skeleton');if(g.status!=='ok'){el.replaceChildren(g.status==='error'?'These figures could not be loaded.':'');return}
+  if(n==='cmp'&&!VIEW.cmp())return;const s=DRAW[n](el.dataset,el.clientWidth);if(s)toSVG(el,s,s.aria);else el.replaceChildren('No estimate for this combination.')});
 
 /* numbers in the text, lists, and tables */
-dash.draw('fact',(el)=>{const r=rowsOf('facts')?.find((x)=>x.key===el.dataset.where.slice(4));if(!r){el.textContent='—';return}
-  const v=+r.value,f=el.dataset.f;el.textContent=f==='a'?Math.abs(v).toFixed(2):f==='n'?v.toFixed(0):f==='1'?v.toFixed(1):f==='a1'?Math.abs(v).toFixed(1):f==='s1'?sg(v,1):sg(v)});
+dash.draw('fact',(el)=>{const r=rowsOf(el.dataset.source)?.find((x)=>x.key===el.dataset.where.slice(4));if(!r){el.textContent='—';return}
+  const v=+r.value,f=el.dataset.f;el.textContent=f==='a'?Math.abs(v).toFixed(2):f==='a4'?Math.abs(v).toFixed(4):f==='an'?Math.abs(v).toFixed(0):f==='n'?plain(v,0).replace(/^−0$/,'0'):f==='1'?v.toFixed(1):f==='a1'?Math.abs(v).toFixed(1):f==='s1'?sg(v,1):sg(v)});
 dash.draw('dot',(el)=>{el.style.background=CSSV[el.dataset.c]});
 dash.draw('evn',(el)=>{const r=VIEW.shocks()?.[0];el.textContent=r?String(r.events):'—'});
 dash.draw('casename',(el)=>{const r=rowsOf('reforms')?.find((x)=>x.case===S.case);el.textContent=r?`${r.case}, ${r.year}`:'—'});
 dash.draw('caselist',(el)=>{const d=rowsOf('reforms');if(!d)return;el.replaceChildren(...d.filter((r)=>r.outcome==='lgfr').map((r)=>new Option(r.case+', '+r.year,r.case)));el.value=S.case;el.onchange=()=>{pickCase=el.value;dash.draw('gap');dash.draw('casename')}});
+dash.draw('rn',(el)=>{const r=VIEW.rshocks()?.[0];el.textContent=r?d3.format(',')(+r.events):'—'});
 function rowsTo(el,rows,F,cls){el.replaceChildren(...(rows||[]).map((r,i)=>{const tr=document.createElement('tr');tr.dataset.key=encodeURIComponent(r.id);tr.append(...Object.keys(F).map((k)=>{const td=document.createElement('td');td.textContent=F[k](r[k],r,i);cls(td,k,r,i,tr);return td}));return tr}))}
 const same=(v)=>v,neg=(v)=>String(v).replace(/-/g,'−');
 dash.draw('summary',(el)=>rowsTo(el,VIEW.summary(),{test:same,sf:same,mf:same,says:same},(td,k)=>{if(k==='sf'||k==='mf')td.className='r'}));
 dash.draw('typegap',(el)=>rowsTo(el,VIEW.typegap(),{held:same,house_apt:neg,house_new_old:neg,apt_new_old:neg},(td,k)=>{if(k!=='held')td.className='r'}));
+dash.draw('rforward',(el)=>rowsTo(el,VIEW.rforward(),{held:same,sf4:neg,sf7:neg,sf10:neg,mf4:neg,mf7:neg,mf10:neg},(td,k)=>{if(k!=='held')td.className='r'}));
+dash.draw('routside',(el)=>rowsTo(el,VIEW.routside(),{source:same,places:same,strength:same,sf:neg,mf:neg},(td,k)=>{if(k==='sf'||k==='mf')td.className='r'}));
+dash.draw('comparesize',(el)=>{const d=VIEW.comparesize(),first=(i)=>!i||d[i-1].type!==d[i].type;rowsTo(el,d,{type:(v,r,i)=>first(i)?v:'',size:same,units:same,b2h:neg,h2b:neg},(td,k,r,i,tr)=>{if(k==='b2h'||k==='h2b')td.className='r';if(k==='type')td.style.fontWeight=700;if(i&&first(i))tr.className='g'})});
+dash.draw('comparetable',(el)=>rowsTo(el,VIEW.comparetable(),{type:same,b2h:neg,b2h_flex:neg,h2b:neg},(td,k)=>{if(k!=='type')td.className='r'}));
 dash.draw('scaled',(el)=>{const d=VIEW.scaled(),first=(i)=>!i||d[i-1].outcome!==d[i].outcome;rowsTo(el,d,{outcome:(v,r,i)=>first(i)?NAME[v]+(v==='bpu'?'':', %'):'',type:same,y3:neg,y4:neg,y5:neg,y7:neg,y10:neg},(td,k,r,i,tr)=>{if(k[0]==='y')td.className='r';if(k==='outcome')td.style.fontWeight=700;if(i&&first(i))tr.className='g'})});
 dash.draw('reforms',(el)=>rowsTo(el,VIEW.reforms(),{case:same,year:String,margin:same,permits:(v)=>sg(+v),permits_p:(v)=>(+v).toFixed(2),est:(v)=>sg(+v,1),est_p:(v)=>(+v).toFixed(2),band:(v)=>(+v).toFixed(1)},(td,k,r)=>{if(k!=='case')td.className=k==='margin'?'nw':'r';if((k==='permits'&&+r.permits_p<.1)||(k==='est'&&+r.est_p<.1))td.style.fontWeight=700}));
 
 /* wording that depends on what is picked: every version is in the page, and this shows the right one */
-function sync(){document.querySelectorAll('.hp [data-when]').forEach((e)=>{const [k,v]=e.dataset.when.split(':');const s=S[k];e.hidden=!(k==='o'?v.split(' ').includes(s):v===s)});
+function sync(){document.querySelectorAll('.hp [data-when]').forEach((e)=>{const [k,v]=e.dataset.when.split(':');const s=S[k];e.hidden=!(v===s||v.split(' ').includes(s))});
   document.querySelectorAll('.hp-seg button').forEach((b)=>b.setAttribute('aria-pressed',String(b.dataset.o===S.o)))}
 const redraw=(names)=>{sync();names.forEach((n)=>dash.draw(n))};
-document.querySelectorAll('.hp-seg button').forEach((b)=>b.addEventListener('click',()=>{pickO=b.dataset.o;redraw(['irf','shock','gap','forest','stock','summary','scaled','reforms'])}));
+document.querySelectorAll('.hp-seg button').forEach((b)=>b.addEventListener('click',()=>{pickO=b.dataset.o;redraw(['irf','shock','gap','forest','stock','summary','scaled','reforms','rirf','rshock','rlong','rforest','rn','rforward','routside','cmp','zoom','comparesize','comparetable'])}));
 const on=(id,names,fn)=>document.querySelectorAll('#'+id).forEach((e)=>e.addEventListener('change',()=>{fn?.(e);redraw(names)}));
+on('r-fe',['rirf']);on('r-sh',['rshock','rn']);on('r-sub',['rshock','rn']);on('z-hold',['zoom']);for(const c of ['c-type','c-size','c-fe','c-hold'])on(c,['cmp']);
 on('irf-fe',['irf']);on('sc-fe',['scaled']);on('ev-g',['shock','evn']);
 on('ev-s',['shock','evn'],(e)=>document.querySelectorAll('#ev-g').forEach((g)=>{const t=e.value==='TOT';for(const o of g.options)if(o.value.endsWith('-like'))o.disabled=t;if(t&&g.value.endsWith('-like'))g.value='all'}));
 sync();
+
+/* the three pages: one is shown at a time, and charts are drawn when their page opens */
+const PAGES={build:'homebuilding-to-fertility',births:'fertility-to-homebuilding',compare:'compare'};
+function openPage(v,go){document.querySelectorAll('.hp-view').forEach((e)=>{e.hidden=e.dataset.view!==v});document.querySelectorAll('.hp-nav button').forEach((b)=>b.setAttribute('aria-pressed',String(b.dataset.view===v)));Object.keys(DRAW).forEach((n)=>dash.draw(n));
+  if(go){try{history.replaceState(null,'','#'+PAGES[v])}catch(e){/* address not available in this view */}document.querySelector('.hp-nav').scrollIntoView({block:'start'})}}
+const fromHash=()=>{let h='';try{h=location.hash.slice(1)}catch(e){/* same */}return Object.keys(PAGES).find((k)=>PAGES[k]===h)};
+document.querySelectorAll('.hp-nav button').forEach((b)=>b.addEventListener('click',()=>openPage(b.dataset.view,true)));
+document.querySelectorAll('.hp [data-go]').forEach((a)=>a.addEventListener('click',(e)=>{e.preventDefault();openPage(a.dataset.go,true)}));
+addEventListener('hashchange',()=>{const v=fromHash();if(v)openPage(v,true)});
+{const v=fromHash();if(v&&v!=='build')openPage(v,false)}
 
 /* downloads */
 const shown=(n)=>n.nodeType===3?n.data:n.nodeType!==1||n.hidden||n.classList.contains('hp-pg')?'':[...n.childNodes].map(shown).join('');
 const words=(root,q)=>[...root.querySelectorAll(q)].map((n)=>shown(n).replace(/\s+/g,' ').trim()).filter(Boolean);
 const slug=(t)=>t.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
-function fileName(f){const o={lgfr:'gfr',lcbr:'cbr',lbirths:'births',lsfr:'age-standardized'}[S.o];return ['permits-fertility',{irf:'before-after',shocks:'shocks',paths:'reform',robust:'robustness',stock:'decade-stock',homes:'homes',typegap:'type-gap',summary:'five-tests',scaled:'per-1pct',reforms:'reforms'}[f],...(f==='homes'||f==='typegap'?[]:[o]),...({irf:[S.fe],shocks:[S.shock.toLowerCase(),slug(S.sub)],paths:[slug(S.case)],scaled:[S.sfe]}[f]||[])].join('_')}
-const LABEL={outcome:NAME,type:{u1:'Single-family',u24:'2–4 units',uS:'5+ units, in county-years where new 5+ buildings average under 15 units',uL:'5+ units, in county-years where new 5+ buildings average 15 or more units'},shock:{SF:'Single-family surge',MF5:'Apartment (5+) surge',MM:'2–4 unit surge',TOT:'Collapse in all permits'},fe:{state:'State x year',cz:'Commuting zone x year',trend:'State x year plus county trends'}};
+function fileName(f){const o={lgfr:'gfr',lcbr:'cbr',lbirths:'births',lsfr:'age-standardized'}[S.o];return ['permits-fertility',{irf:'before-after',shocks:'shocks',paths:'reform',robust:'robustness',stock:'decade-stock',homes:'homes',typegap:'type-gap',summary:'five-tests',scaled:'per-1pct',reforms:'reforms',rirf:'permits-after-births',rshocks:'birth-shocks',rluck:'chance-births',rlong:'long-lags',rrobust:'reverse-robustness',rforward:'past-births-held',routside:'outside-births',cmp:'side-by-side',zoom:'zoom',comparesize:'three-sizes',comparetable:'totals'}[f],...(f==='homes'||f==='typegap'||f==='rluck'?[]:[o]),...({irf:[S.fe],shocks:[S.shock.toLowerCase(),slug(S.sub)],paths:[slug(S.case)],scaled:[S.sfe],rirf:[S.rfe],rshocks:[S.rsh,slug(S.rsub)],cmp:[S.cty,S.csz,S.cfe,S.chold],zoom:[S.zhold]}[f]||[])].join('_')}
+const LABEL={outcome:NAME,type:{u1:'Single-family',u24:'2–4 units',uS:'5+ units, in county-years where new 5+ buildings average under 15 units',uL:'5+ units, in county-years where new 5+ buildings average 15 or more units',u5:'5+ units',utot:'All homes'},series:{births:'Fertility measure, %',s_u1:'Houses permitted per 10,000 homes',s_u5:'5+ units permitted per 10,000 homes'},direction:{b2h:'Fertility shock to permits',h2b:'Permit shock to fertility'},held:{own:'Own past',both:'Past births and past permits'},size:{one:'1% of births; 1% of the housing stock',usual:'1% above usual for both',typical:'Typical one-year surprise'},shock:{SF:'Single-family surge',MF5:'Apartment (5+) surge',MM:'2–4 unit surge',TOT:'Collapse in all permits',up:'Sudden rise',down:'Sudden drop'},fe:{state:'State x year',cz:'Commuting zone x year',flex:'State x year, past permits weighted by year',trend:'State x year plus county trends'}};
+const HEAD={b2h_b:'fertility_to_permits',b2h_se:'fertility_to_permits_se',b2h_flex_b:'fertility_to_permits_past_weighted_by_year',b2h_flex_se:'fertility_to_permits_past_weighted_by_year_se',h2b_b:'permits_to_fertility',h2b_se:'permits_to_fertility_se'};
 function csvFile(card){const f=card.dataset.fig,d=VIEW[f]();if(!d?.length)return null;const q=(v)=>v===null||v===undefined?'':/[",\r\n]/.test(String(v))?'"'+String(v).replace(/"/g,'""')+'"':String(v);
-  const cols=Object.keys(d[0]).filter((c)=>c!=='id'&&!(f==='scaled'&&/^y\d/.test(c))&&!(f==='typegap'&&['house_apt','house_new_old','apt_new_old'].includes(c)));return {filename:fileName(f)+'.csv',data:'\ufeff'+[cols,...d.map((r)=>cols.map((c)=>LABEL[c]?.[r[c]]??r[c]))].map((r)=>r.map(q).join(',')).join('\r\n')+'\r\n'}}
+  const cols=Object.keys(d[0]).filter((c)=>c!=='id'&&!(f==='scaled'&&/^y\d/.test(c))&&!(f==='typegap'&&['house_apt','house_new_old','apt_new_old'].includes(c))&&!(d[0][c+'_b']!==undefined));return {filename:fileName(f)+'.csv',data:'\ufeff'+[cols.map((c)=>HEAD[c]||c),...d.map((r)=>cols.map((c)=>LABEL[c]?.[r[c]]??(typeof r[c]==='number'?+r[c].toPrecision(7):r[c])))].map((r)=>r.map(q).join(',')).join('\r\n')+'\r\n'}}
 function tableScene(W,tb){const s=scene(W,0),cell=(c)=>({t:shown(c).trim(),r:c.classList.contains('r'),b:c.tagName==='TH'||+c.style.fontWeight===700?700:400}),head=[...tb.tHead.rows[0].cells].map(cell),body=[...tb.tBodies[0].rows].map((r)=>[...r.cells].map(cell)),n=head.length,fz=13,g=16;
   const nat=head.map((h,i)=>Math.max(...body.map((r)=>wid(r[i].t,fz,r[i].b)),h.r?Math.max(...h.t.split(' ').map((q)=>wid(q,fz,700)),Math.min(96,wid(h.t,fz,700))):wid(h.t,fz,700))),room=W-g*(n-1),tx=head.map((h,i)=>i).filter((i)=>!head[i].r),fix=d3.sum(nat.filter((v,i)=>head[i].r)),ts=d3.sum(tx,(i)=>nat[i]);
   let w=nat.slice();if(fix+ts>room){let left=room-fix,big=tx.slice();for(let k=0;k<4;k++){const share=left/big.length,small=big.filter((i)=>nat[i]<=share);if(!small.length)break;small.forEach((i)=>{left-=nat[i]});big=big.filter((i)=>!small.includes(i))}const bs=d3.sum(big,(i)=>nat[i]);big.forEach((i)=>{w[i]=left*nat[i]/bs})}else{const ex=(room-fix-ts)/n;w=w.map((v)=>v+ex)}

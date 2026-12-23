@@ -1,0 +1,128 @@
+<div class="hp-view" data-view="births" hidden>
+<section id="reverse" class="hp-head">
+<div class="hp-top"><h1 class="hp-t">Higher fertility brings little extra homebuilding, and even that is fragile</h1><div class="hp-logo" role="img" aria-label="Institute for Family Studies"></div></div>
+<p class="hp-lede">One response to my findings is that they run backward: births signal demand to builders, so births bring homebuilding. If that were the main story, permits should climb after fertility rises. They barely move. When a county’s GFR runs 10% higher, it permits <b>[[n:r_sf_base]]</b> extra houses for every 10,000 homes over the next five years, about [[n:r_sf_more]]% more than usual, and fewer apartments. The extra houses fall to about zero when I let past building count differently in boom and bust years, or leave out births from 2004–2011.</p>
+<p class="hp-lede">The number of births does predict more building: <b>[[n:r_sf_base_n]]</b> extra houses for every 10,000 homes when births run 10% higher. But births and building both rise where more women are living. Holding the number of women constant cuts that by more than half, and letting past building count differently by year removes the rest.</p>
+</section>
+<div class="hp-bar"><span class="l" id="seg-r">Show figures as</span><div class="hp-seg" role="group" aria-labelledby="seg-r"><button type="button" data-o="lgfr" aria-pressed="true">GFR</button><button type="button" data-o="lcbr" aria-pressed="false">CBR</button><button type="button" data-o="lbirths" aria-pressed="false">Births</button><button type="button" data-o="lsfr" aria-pressed="false">Age-standardized</button></div></div>
+<section id="reverse-lags">
+<p class="hp-def">{{GFR: births per 1,000 women ages 15–49.|Crude birth rate (CBR): births per 1,000 residents.|Births: the number of births to county residents. It rises whenever people move in.|Age-standardized fertility: births compared with what national birth rates by age would predict for the county’s women.}}</p>
+<div class="hp-card" id="permits-after-births" data-embeddable data-fig="rirf" data-cols="2" data-k="1.5">
+<h3 class="hp-ft">Homes permitted in the years after {{the GFR|the crude birth rate|births|age-standardized fertility}} {{rises|rises|rise|rises}} 10%</h3>
+<p class="hp-fs">Extra homes permitted each year for every 10,000 existing homes, compared with other counties in the same <span data-when="rfe:state flex">state</span><span data-when="rfe:cz" hidden>commuting zone</span> and year.<span data-when="rfe:flex" hidden> Past permits are weighted separately for each year.</span> Bands are 95% intervals.</p>
+<div class="hp-ctl"><label for="r-fe">Compared with<select class="dash-select" id="r-fe"><option value="state">Counties in the same state and year</option><option value="cz">Counties in the same commuting zone and year</option><option value="flex">Same state and year, past permits weighted separately by year</option></select></label></div>
+<div class="hp-g4" data-source="rirf">
+<div><h4 class="hp-pt">Single-family</h4><div class="hp-c dash-skeleton" data-draw="rirf" data-type="u1" data-c="c0"></div></div>
+<div><h4 class="hp-pt">2–4 units</h4><div class="hp-c dash-skeleton" data-draw="rirf" data-type="u24" data-c="c2"></div></div>
+<div><h4 class="hp-pt">5+ units, in county-years where new 5+ buildings average under 15 units</h4><div class="hp-c dash-skeleton" data-draw="rirf" data-type="uS" data-c="c1"></div></div>
+<div><h4 class="hp-pt">5+ units, in county-years where new 5+ buildings average 15 or more units</h4><div class="hp-c dash-skeleton" data-draw="rirf" data-type="uL" data-c="c3"></div></div>
+</div>
+[[foot:Census Population Estimates and Building Permits Survey|For scale, counties permit an average of [[n:r_mean_sf]] houses and [[n:r_mean_mf]] units in 5+ buildings a year for every 10,000 homes. Each line holds constant four years of past births and four years of past permits of every type. Births in year 0 run from July to June, so permits in year 0 begin half a year later. Intervals are clustered by state.]]
+</div>
+<p class="hp-p"><span data-when="o:lgfr lcbr lsfr">House permits run 2 to 4 homes a year above normal in years 1–3, then drop below normal in years 5–7. That early rise is gone when past permits are weighted separately for each year.</span><span data-when="o:lbirths" hidden>House permits run 3 to 5 homes a year above normal in years 1–3, then return to normal by year 5. Weighting past permits separately for each year cuts that to 1 or 2 homes.</span> The weighting matters because a county that built a lot in 2005 went on to collapse, while one that built a lot in 1998 went on to boom. <span data-when="o:lgfr lcbr lsfr">Large apartment buildings run below normal after fertility rates rise, but deaths “predict” the same decline (see the robustness checks), so I do not read it as an effect of births.</span></p>
+</section>
+
+<section id="reverse-history">
+<h2 class="hp-h">Holding past births constant leaves the housing result standing</h2>
+<p class="hp-p">If births drove building, the link from houses to fertility should shrink once I account for what births were already doing before the permits. For the GFR it hardly moves: [[a:r_fw_none]]% at year 4 with nothing held constant, and between [[a:r_fw_fore]]% and [[a:r_fw_pool]]% once births over the past five years are. The number of births moves more, from 1.81% to 1.46%, but stays large.</p>
+<div class="hp-card" id="birth-history" data-fig="rforward">
+<h3 class="hp-ft">Change in {{the GFR|the crude birth rate|births|age-standardized fertility}} for each 1% added to the housing stock, with past births held constant</h3>
+<p class="hp-fs">Percent, compared with counties in the same state and year. Standard errors in parentheses. * p&lt;0.10, ** p&lt;0.05, *** p&lt;0.01.</p>
+<div class="hp-scroll"><table class="hp-tb" data-source="rforward" data-row-key="id"><thead><tr><th data-field="held">What is held constant</th><th class="r" data-field="sf4">Houses, year 4</th><th class="r" data-field="sf7">Houses, year 7</th><th class="r" data-field="sf10">Houses, year 10</th><th class="r" data-field="mf4">5+ units, year 4</th><th class="r" data-field="mf7">5+ units, year 7</th><th class="r" data-field="mf10">5+ units, year 10</th></tr></thead><tbody data-draw="rforward"></tbody></table></div>
+[[foot:Census Population Estimates and Building Permits Survey|Every row uses the same county-years. The year-4 figure for houses in the first row is lower than the one on the homebuilding page ([[a:sf4]]% for the GFR) because this table also needs births from each of the four years before the permits, which drops the first years of the data.]]
+</div>
+<p class="hp-p">Apartments do change. With past births held constant, permits for 5+ units go with a GFR about [[a:r_fwm_pool]]% higher by year 4, where the plain estimate is about zero. Apartments have tended to go up where fertility was already falling, so the homebuilding page may understate them.</p>
+</section>
+
+<section id="reverse-shocks">
+<h2 class="hp-h">Building booms come before fertility surges, not after them</h2>
+<p class="hp-p">I flagged counties where {{the GFR|the crude birth rate|the number of births|age-standardized fertility}} jumped or dropped by at least 6% relative to the rest of the state, using the average of the next three years against the five before. Then I compared their permits with those of same-state counties that had no such break.</p>
+<div class="hp-card" id="birth-shocks" data-embeddable data-fig="rshocks" data-cols="3" data-k="1.35">
+<h3 class="hp-ft">Permits before and after a sudden <span data-when="rsh:up">rise</span><span data-when="rsh:down" hidden>drop</span> in {{the GFR|the crude birth rate|births|age-standardized fertility}}</h3>
+<p class="hp-fs">Difference from the year before, compared with counties in the same state without one. <span data-draw="rn" data-source="rshocks">—</span> <span data-when="rsh:up">rises</span><span data-when="rsh:down" hidden>drops</span><span data-when="rsub:1996-2006" hidden> from 1996–2006</span><span data-when="rsub:2007-2021" hidden> from 2007–2021</span>. Bands are 95% intervals.</p>
+<div class="hp-ctl">
+<label for="r-sh">Change in fertility<select class="dash-select" id="r-sh"><option value="up">Sudden rise</option><option value="down">Sudden drop</option></select></label>
+<label for="r-sub">Which years<select class="dash-select" id="r-sub"><option value="all">All</option><option value="1996-2006">1996–2006</option><option value="2007-2021">2007–2021</option></select></label>
+</div>
+<div class="hp-g3" data-source="rshocks">
+<div><h4 class="hp-pt">{{GFR|Crude birth rate|Births|Age-standardized fertility}}, %</h4><div class="hp-c dash-skeleton" data-draw="rshock" data-y="births"></div></div>
+<div><h4 class="hp-pt">Houses permitted a year, per 10,000 homes</h4><div class="hp-c dash-skeleton" data-draw="rshock" data-y="s_u1"></div></div>
+<div><h4 class="hp-pt">Apartments (5+) permitted a year, per 10,000 homes</h4><div class="hp-c dash-skeleton" data-draw="rshock" data-y="s_u5"></div></div>
+</div>
+[[foot:Census Population Estimates and Building Permits Survey|The two permit panels share a scale. The first panel has its own.]]
+</div>
+<p class="hp-p">House permits were climbing for years before the GFR jumped: five years earlier they were [[an:r_up_pre]] a year lower for every 10,000 homes. Afterward they flattened out and then fell. Drops look like the mirror image. That is the order I would expect if houses come first, and the reverse of what a demand signal should produce.</p>
+</section>
+
+<section id="reverse-outside">
+<h2 class="hp-h">Births that changed for reasons unrelated to building</h2>
+<p class="hp-p">Births and later permits could still move together because something else drives both. So I looked for births that rose or fell for outside reasons. The cleanest is luck. In [[n:r_chance_n]] small counties, with a median of [[n:r_chance_med]] births a year, about [[n:r_chance]]% of the yearly surprise in births is pure chance. A lucky baby needs a bedroom as much as any other, so builders who respond to births should respond to these.</p>
+<div class="hp-card" id="chance-births" data-embeddable data-fig="rluck" data-cols="3" data-k="1.35">
+<h3 class="hp-ft">Homes permitted for every 100 extra babies, in counties where the extra babies are mostly chance</h3>
+<p class="hp-fs">Running total of homes permitted, counted from the start of year 0, in counties with 300–3,000 women ages 15–49. Bands are 95% intervals.</p>
+<div class="hp-g3" data-source="rluck">
+<div><h4 class="hp-pt">Houses</h4><div class="hp-c dash-skeleton" data-draw="rluck" data-type="u1" data-c="c0"></div></div>
+<div><h4 class="hp-pt">Apartments (5+)</h4><div class="hp-c dash-skeleton" data-draw="rluck" data-type="u5" data-c="c1"></div></div>
+<div><h4 class="hp-pt">All homes</h4><div class="hp-c dash-skeleton" data-draw="rluck" data-type="utot" data-c="c2"></div></div>
+</div>
+[[foot:Census Population Estimates and Building Permits Survey|Compared with counties in the same state and year, holding constant the number of women and four years of past births. <span class="hp-pg">This figure uses the number of births whichever measure you pick above.</span>]]
+</div>
+<p class="hp-p">By year 4, 100 extra babies are followed by [[n:r_luck_utot]] extra homes, with a 95% interval from [[n:r_lucklo_utot]] to [[n:r_luckhi_utot]], and [[n:r_luck_u1]] of them are houses. Two other outside sources, national birth trends among Hispanic, Black, and other women, and longer trips to an abortion provider, are less precise. Neither gives a clear rise in house permits.</p>
+<div class="hp-card" id="outside-births" data-fig="routside">
+<h3 class="hp-ft">Homes permitted over five years when {{the GFR runs|the crude birth rate runs|births run|age-standardized fertility runs}} 10% higher for an outside reason</h3>
+<p class="hp-fs">Extra homes for every 10,000 existing homes. Standard errors in parentheses. * p&lt;0.10, ** p&lt;0.05, *** p&lt;0.01.</p>
+<div class="hp-scroll"><table class="hp-tb" data-source="routside" data-row-key="id"><thead><tr><th data-field="source">Why births changed</th><th data-field="places">Counties</th><th data-field="strength">Strength</th><th class="r" data-field="sf">Houses</th><th class="r" data-field="mf">Apartments (5+)</th></tr></thead><tbody data-draw="routside"></tbody></table></div>
+[[foot:Census Population Estimates and Building Permits Survey, national births by group, and the Myers Abortion Facility Database|F measures how strongly the outside source moves births. Below 10, I do not report an estimate. The ethnic-trend and abortion rows compare each county with itself over time, relative to its state. Being 100 miles farther from an abortion provider goes with a [[1:r_ab_first]]% higher GFR. The apartment figure in that row is larger than a normal five years of apartment building, so I would not lean on it.]]
+</div>
+</section>
+
+<section id="reverse-long">
+<h2 class="hp-h">Waiting a generation adds little</h2>
+<p class="hp-p">Perhaps the signal takes a generation, and builders respond when today’s babies want homes of their own. After 20 to 28 years, a 10% rise in the number of births is followed by about [[n:r_long_births]] more homes a year for every 10,000. That gain disappears when the number of women is held constant ([[n:r_long_births_w]]), and it never shows up for the GFR ([[n:r_long_gfr]]).</p>
+<div class="hp-card" id="long-lags" data-embeddable data-fig="rlong" data-cols="3" data-k="1.35">
+<h3 class="hp-ft">Homes permitted up to 28 years after {{the GFR|the crude birth rate|births|age-standardized fertility}} {{rises|rises|rise|rises}} 10%</h3>
+<p class="hp-fs">Extra homes permitted each year for every 10,000 existing homes, compared with other counties in the same state and year. Bands are 95% intervals.</p>
+<div class="hp-g3" data-source="rlong">
+<div><h4 class="hp-pt">Houses</h4><div class="hp-c dash-skeleton" data-draw="rlong" data-type="u1" data-c="c0"></div></div>
+<div><h4 class="hp-pt">Apartments (5+)</h4><div class="hp-c dash-skeleton" data-draw="rlong" data-type="u5" data-c="c1"></div></div>
+<div><h4 class="hp-pt">All homes</h4><div class="hp-c dash-skeleton" data-draw="rlong" data-type="utot" data-c="c2"></div></div>
+</div>
+[[foot:Census Population Estimates and Building Permits Survey|Births from 1995 on. The longest lags rest on only a few birth years, and their estimates jump around for that reason.]]
+</div>
+<p class="hp-p">County births from the 1970s and 1980s let me look further. There, a birth rate 10% higher is followed 30 to 39 years later by [[n:r_coh30]] to [[n:r_coh35]] more homes a year for every 10,000, mostly apartments, against an average of [[n:r_mean_all]]. That is the best evidence I found for births raising building. It is small, and it arrives far too late to explain a link between permits and births within four years.</p>
+</section>
+
+<section id="reverse-robustness">
+<h2 class="hp-h">How the estimate holds up</h2>
+<p class="hp-p">For the GFR, the houses figure is [[n:r_sf_base]] in the main version. It is near zero when past permits are weighted by year ([[n:r_sf_flex]]), without births from 2004–2011 ([[n:r_sf_d0411]]), and for whole commuting zones ([[n:r_sf_cz]]). It is larger when each county gets its own constant ([[n:r_sf_cfe]] to [[n:r_sf_czfe]]). Leaving out past permits altogether gives [[n:r_sf_no]], which is mostly the housing boom predicting itself. Even that would be about a fifth more building than usual.</p>
+<div class="hp-card" id="reverse-checks" data-embeddable data-fig="rrobust" data-k="1.45">
+<h3 class="hp-ft">Homes permitted over five years when {{the GFR runs|the crude birth rate runs|births run|age-standardized fertility runs}} 10% higher, by method</h3>
+<p class="hp-fs">Extra homes for every 10,000 existing homes. Bars are 95% intervals.</p>
+<div class="hp-c dash-skeleton" style="min-height:760px" data-draw="rforest" data-source="rrobust"></div>
+[[foot:Census Population Estimates and Building Permits Survey|FE = fixed effects. CZ = commuting zone. An arrow means the estimate lies beyond the scale. Averages over five years are about 415 houses and 151 units in 5+ buildings for every 10,000 homes.]]
+</div>
+<p class="hp-p">Deaths are a useful check, since a death does not tell a builder to break ground. Put in place of births, they “predict” [[an:r_mf_dead]] fewer apartments, more than the GFR does. So the apartment decline comes from the kinds of counties involved, not from births.</p>
+</section>
+
+<section id="reverse-limits">
+<h2 class="hp-h">What this cannot rule out</h2>
+<ul class="hp-p">
+<li><b>Families planning ahead.</b> A couple may build or buy because they expect a baby. Then the house comes first, but the wish for a child is the cause. Timing cannot separate that from a house making the birth possible.</li>
+<li><b>Builders planning ahead.</b> Builders may act on births they can forecast. Where the ages of local women point to 10% more births, permits for houses run [[n:r_sf_fore]] higher over five years for every 10,000 homes. Holding that forecast constant leaves the houses-to-GFR estimate at [[a:r_fw_fore]]%.</li>
+<li><b>Bigger places.</b> The chance-births test only works in small, mostly rural counties. Builders in large metros may watch different signals.</li>
+<li><b>National demand.</b> I compare counties with each other, so a baby boom that lifted building everywhere at once would not show up.</li>
+</ul>
+<details class="hp-d"><summary>Data, definitions, and methods</summary>
+<div class="hp-p">
+<p><b>Counties, births, and permits.</b> The same 1,594 counties, sources, and definitions as the <a href="#homebuilding-to-fertility" data-go="build">homebuilding page</a>. Permits are for 1990–2025, plus 1980–1989 from HUD where a past value is needed.</p>
+<p><b>Permits by lag.</b> The outcome is a county’s permits in each later year, divided by its existing homes. The predictor is the logged birth measure in year 0, holding constant four years of its own past and four years of permits for houses, 2–4 units, and 5+ units. State-by-year effects remove anything common to a state in a year. Counties are weighted by women ages 15–49.</p>
+<p><b>Five-year totals.</b> I add up permits from year 0 to year 4 and divide by the average rise in births over the same years, using the year-0 change in births as the instrument. A rise in the GFR is partly lasting: about [[n:r_last4]]% of it is still there four years later.</p>
+<p><b>Rises and drops.</b> A break counts if the county’s gap with its state shifts by at least 6%, stands out from the county’s usual noise, and is already 40% complete in the first year. There are [[n:r_n_up]] GFR rises and [[n:r_n_dn]] drops. Counties with a break of the same kind nearby in time are not used as comparisons.</p>
+<p><b>Chance births.</b> Births in a small county vary like coin flips around their expected number. I compare that expected variation with the actual variation left after past births, the number of women, and state-by-year effects.</p>
+<p><b>Ethnic birth trends.</b> Each county’s 1990 population shares, multiplied by national births per 1,000 women in each group, with county and state-by-year effects.</p>
+<p><b>Abortion access.</b> Distance to the nearest provider, by county and month, from Caitlin Myers’s <a href="https://osf.io/8dg7r/">Abortion Facility Database</a>, matched to births about seven months later. I stop at births through June 2021, before the state bans.</p>
+<p><b>Births before 1990.</b> <a href="https://www.census.gov/library/publications/2011/compendia/usa-counties-2011.html">USA Counties</a> for 1970, 1975, 1980, and 1985, compared with the rate five years before and with permits averaged over five-year windows.</p>
+<p><b>Code and data.</b> <a href="https://github.com/lymanstone/housing-permits-county-fertility">github.com/lymanstone/housing-permits-county-fertility</a></p>
+</div></details>
+</section>
+</div>

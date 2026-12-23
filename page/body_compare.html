@@ -1,0 +1,69 @@
+<div class="hp-view" data-view="compare" hidden>
+<section id="compare" class="hp-head">
+<div class="hp-top"><h1 class="hp-t">Houses predict fertility much better than fertility predicts houses</h1><div class="hp-logo" role="img" aria-label="Institute for Family Studies"></div></div>
+<p class="hp-lede">When a county permits houses worth 1% of its housing stock, its GFR averages <b>[[a:c_a_h]]%</b> higher over the next four years. When its GFR is 1% higher, it permits extra houses worth <b>[[a4:c_a_b]]%</b> of its housing stock a year. In a county with 10,000 homes, the first is 100 houses followed by a clear rise in fertility. The second is about [[n:c_exb1]] more births a year followed by one extra house in four years.</p>
+<p class="hp-lede">A 1% shock is not the same size on both sides, though. Permits swing a lot from year to year, and births do not. Sized by what is typical for each, houses still lead, but by less: [[1:c_t_h]]% of a typical fertility surprise against [[1:c_t_b]]% of a typical permit surprise.</p>
+</section>
+<div class="hp-bar"><span class="l" id="seg-c">Show figures as</span><div class="hp-seg" role="group" aria-labelledby="seg-c"><button type="button" data-o="lgfr" aria-pressed="true">GFR</button><button type="button" data-o="lcbr" aria-pressed="false">CBR</button><button type="button" data-o="lbirths" aria-pressed="false">Births</button><button type="button" data-o="lsfr" aria-pressed="false">Age-standardized</button></div></div>
+<section id="compare-main">
+<p class="hp-def">{{GFR: births per 1,000 women ages 15–49.|Crude birth rate (CBR): births per 1,000 residents.|Births: the number of births to county residents. It rises whenever people move in.|Age-standardized fertility: births compared with what national birth rates by age would predict for the county’s women.}}</p>
+<div class="hp-card" id="side-by-side" data-embeddable data-fig="cmp" data-cols="2" data-k="1.45">
+<h3 class="hp-ft"><span data-when="csz:one">A 1% fertility shock and a 1% homebuilding shock, before and after</span><span data-when="csz:usual" hidden>Fertility up 1% and permits up 1% from an average year, before and after</span><span data-when="csz:typical" hidden>A typical fertility surprise and a typical permit surprise, before and after</span></h3>
+<p class="hp-fs">Both panels use the same vertical scale. Compared with other counties in the same <span data-when="cfe:state">state</span><span data-when="cfe:cz" hidden>commuting zone</span> and year. Bands are 95% intervals, and labels mark years 4 and 10.</p>
+<div class="hp-ctl">
+<label for="c-type">Type of home<select class="dash-select" id="c-type"><option value="u1">Houses</option><option value="u5">Apartments (5+ units)</option><option value="utot">All homes</option></select></label>
+<label for="c-size">Size of the shock<select class="dash-select" id="c-size"><option value="one">1% of births, 1% of the housing stock</option><option value="usual">1% above usual for both</option><option value="typical">A typical one-year surprise in each</option></select></label>
+<label for="c-fe">Compared with<select class="dash-select" id="c-fe"><option value="state">Same state and year</option><option value="cz">Same commuting zone and year</option></select></label>
+<label for="c-hold">Held constant<select class="dash-select" id="c-hold"><option value="own">The shock’s own past</option><option value="both">Past births and past permits</option></select></label>
+</div>
+<div class="hp-g2" data-source="compare">
+<div><h4 class="hp-pt"><span data-when="csz:one usual">{{GFR|Crude birth rate|Births|Age-standardized fertility}} up 1%</span><span data-when="csz:typical" hidden>Typical {{GFR|crude birth rate|births|age-standardized fertility}} surprise</span> → change in yearly <span data-when="cty:u1">house</span><span data-when="cty:u5" hidden>apartment</span><span data-when="cty:utot" hidden>housing</span> permits, <span data-when="csz:one">% of the housing stock</span><span data-when="csz:usual" hidden>% of an average year</span><span data-when="csz:typical" hidden>% of a typical permit surprise</span></h4><div class="hp-c dash-skeleton" style="min-height:300px" data-draw="cmp" data-dir="b2h" data-c="c1"></div></div>
+<div><h4 class="hp-pt"><span data-when="csz:one"><span data-when="cty:u1">House</span><span data-when="cty:u5" hidden>Apartment</span><span data-when="cty:utot" hidden>Housing</span> permits worth 1% of the housing stock</span><span data-when="csz:usual" hidden><span data-when="cty:u1">House</span><span data-when="cty:u5" hidden>Apartment</span><span data-when="cty:utot" hidden>Housing</span> permits up 1% from an average year</span><span data-when="csz:typical" hidden>Typical <span data-when="cty:u1">house</span><span data-when="cty:u5" hidden>apartment</span><span data-when="cty:utot" hidden>housing</span> permit surprise</span> → change in {{the GFR|the crude birth rate|births|age-standardized fertility}}, %<span data-when="csz:typical" hidden> of a typical surprise</span></h4><div class="hp-c dash-skeleton" style="min-height:300px" data-draw="cmp" data-dir="h2b" data-c="c0"></div></div>
+</div>
+[[foot:Census Population Estimates and Building Permits Survey|Changes are measured from the year before the shock for permits and from the permit year for births. Year-0 permits come after year-0 births, because births run from July to June. The right panel for houses is the single-family line in the first figure on the homebuilding page. <span data-when="chold:both" hidden>With both pasts held constant, the years before the shock are part of what is held constant, so they are not shown.</span>]]
+</div>
+<p class="hp-p">On this scale the left line looks flat because it nearly is. In the ten years after a 1% rise in {{the GFR|the crude birth rate|births|age-standardized fertility}}, yearly permits never move by more than {{0.02%|0.02%|0.05%|0.02%}} of the housing stock in either direction. The next figure enlarges it.</p>
+</section>
+
+<section id="compare-zoom">
+<h2 class="hp-h">Zooming in on the small side</h2>
+<div class="hp-card" id="zoom" data-embeddable data-fig="zoom" data-cols="3" data-k="1.35">
+<h3 class="hp-ft">Homes permitted before and after {{the GFR|the crude birth rate|births|age-standardized fertility}} {{rises|rises|rise|rises}} 1%</h3>
+<p class="hp-fs">Change in homes permitted a year for every 10,000 existing homes, from the year before the rise. Compared with other counties in the same state and year<span data-when="zhold:both" hidden>, with past permits also held constant</span>. Bands are 95% intervals.</p>
+<div class="hp-ctl"><label for="z-hold">Held constant<select class="dash-select" id="z-hold"><option value="own">Past births</option><option value="both">Past births and past permits</option></select></label></div>
+<div class="hp-g3" data-source="compare">
+<div><h4 class="hp-pt">Houses</h4><div class="hp-c dash-skeleton" data-draw="zoom" data-type="u1"></div></div>
+<div><h4 class="hp-pt">Apartments (5+)</h4><div class="hp-c dash-skeleton" data-draw="zoom" data-type="u5"></div></div>
+<div><h4 class="hp-pt">All homes</h4><div class="hp-c dash-skeleton" data-draw="zoom" data-type="utot"></div></div>
+</div>
+[[foot:Census Population Estimates and Building Permits Survey|All three panels share a scale. For comparison, counties permit an average of [[n:r_mean_sf]] houses a year for every 10,000 homes.]]
+</div>
+<p class="hp-p">House permits were climbing for years before fertility rose, and they fell afterward. That is what I would expect if houses come first. A demand signal should look the other way around, with permits flat before the births and rising after. When I also hold past permits constant, there is a small rise of 0.2 to 0.5 houses a year for every 10,000 homes in years 1–3, and then it fades.</p>
+</section>
+
+<section id="compare-size">
+<h2 class="hp-h">What counts as a 1% shock?</h2>
+<p class="hp-p">Permits for houses worth 1% of the housing stock are a big event, about [[1:c_nH]] times a typical one-year surprise. A 1% rise in the GFR is a small one, about [[a:c_nB]] of a typical surprise. So I size the shocks three ways.</p>
+<div class="hp-card" id="three-sizes" data-fig="comparesize">
+<h3 class="hp-ft">The same comparison with the shocks sized three ways</h3>
+<p class="hp-fs">Average yearly change over the four years after the shock, with past births and past permits held constant. {{GFR|Crude birth rate|Births|Age-standardized fertility}}, compared with counties in the same state and year. Standard errors in parentheses. * p&lt;0.10, ** p&lt;0.05, *** p&lt;0.01.</p>
+<div class="hp-scroll"><table class="hp-tb" data-source="comparesize" data-row-key="id"><thead><tr><th data-field="type">Permits for</th><th data-field="size">Size of the shock</th><th data-field="units">Results are in</th><th class="r" data-field="b2h">Fertility shock → permits</th><th class="r" data-field="h2b">Permit shock → fertility</th></tr></thead><tbody data-draw="comparesize"></tbody></table></div>
+[[foot:Census Population Estimates and Building Permits Survey|A typical surprise is one standard deviation of what is left after a county’s own recent past and its state’s year are accounted for. For the GFR it is [[1:c_sB]]%. For house permits it is [[a:c_sH]]% of the housing stock, or [[n:c_sHu]]% of an average year’s permits.]]
+</div>
+<p class="hp-p">Against an average year’s permits, the order flips. A 1% higher GFR is followed by [[a:c_u_b]]% more house permits, and 1% more house permits by a GFR [[a:c_u_h]]% higher. But 1% of a year’s house permits is less than one house for every 10,000 homes, so it could hardly do more. Typical surprises are the fairest comparison, and there house permits lead for all four measures. For apartments both links are negative and the one from fertility to permits is larger, but the <a href="#fertility-to-homebuilding" data-go="births">fertility page</a> shows that deaths “predict” the same decline.</p>
+<p class="hp-p">Another way to ask is how much each side’s past tells me about the other. Four years of past house permits explain [[1:c_ex_h]]% of what is left to explain in the GFR. Four years of past GFR explain [[a:c_ex_b]]% of what is left in house permits.</p>
+</section>
+
+<section id="compare-total">
+<h2 class="hp-h">Adding up everything that follows</h2>
+<p class="hp-p">One strong permit year usually leads to more, and part of a rise in births fades. This table divides by all of the homes added, or by the part of the rise in fertility that lasts.</p>
+<div class="hp-card" id="totals" data-fig="comparetable">
+<h3 class="hp-ft">What follows a lasting 1% change on each side</h3>
+<p class="hp-fs">{{GFR|Crude birth rate|Births|Age-standardized fertility}}, compared with counties in the same state and year. Standard errors in parentheses. * p&lt;0.10, ** p&lt;0.05, *** p&lt;0.01.</p>
+<div class="hp-scroll"><table class="hp-tb" data-source="comparetable" data-row-key="id"><thead><tr><th data-field="type">Permits for</th><th class="r w" data-field="b2h">{{GFR|CBR|Births|Fertility}} up 1%: homes permitted over five years, per 10,000 homes</th><th class="r w" data-field="b2h_flex">The same, past permits weighted by year</th><th class="r w" data-field="h2b">1% added to the stock: change in {{the GFR|the CBR|births|fertility}} after four years, %</th></tr></thead><tbody data-draw="comparetable"></tbody></table></div>
+[[foot:Census Population Estimates and Building Permits Survey|The last column is the year-4 estimate from the homebuilding page. For scale, 1% of the stock is 100 homes for every 10,000.]]
+</div>
+<p class="hp-p">Picture a county with 10,000 homes and about [[n:c_births]] births a year. If births run 1% higher for five years, that is [[n:c_exb]] extra babies, followed by about [[n:c_exh]] extra houses. If the county adds 100 houses, about [[n:c_ex100]] more babies a year follow by year 4. Counted per baby and per house, the two are not worlds apart. What separates them is how they hold up. The extra houses shrink to [[n:c_exh_flex]] when past permits are weighted by year, and disappear once the number of women is held constant too. The rise in the GFR after houses are added stays near [[a:r_fw_flex]]% per 1% of the stock even with five years of past births held constant.</p>
+<p class="hp-p">Neither side settles cause. Couples may build because they expect a baby, and some births move from one county to another with their parents. The <a href="#fertility-to-homebuilding" data-go="births">fertility page</a> and the <a href="#homebuilding-to-fertility" data-go="build">homebuilding page</a> have the tests, the limits, and the methods.</p>
+</section>
+</div>
